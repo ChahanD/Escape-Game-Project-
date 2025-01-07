@@ -1,0 +1,83 @@
+## Escape Game
+
+### *Thème : "Le Laboratoire du Futur : Réactiver Nova"*
+
+---
+
+### *Contexte :*
+L’intelligence artificielle Nova, responsable de la gestion des robots du laboratoire RoboGenesis, est tombée en panne à cause d’un sabotage. Si elle n’est pas réactivée rapidement, tous les robots du laboratoire se mettront en mode défaillance, provoquant des dégâts irréparables.
+
+Votre mission est de progresser dans le laboratoire pour récupérer les modules nécessaires et réactiver Nova. La clé finale pour accéder à son système principal est enfermée dans un coffre sécurisé.
+
+---
+
+### *Épreuve 1 : "Réinitialiser le système énergétique – Jeu de LED"*
+- *Narration :* Le laboratoire est plongé dans l’obscurité. La première étape consiste à rétablir l’alimentation pour débloquer l’accès aux systèmes de Nova.
+- *Mécanique :*
+  - Un tableau avec des LEDs que les joueurs doivent allumer dans une séquence précise, basée sur des indices affichés sur une feuille ou un panneau.
+- *Résultat :* Lorsque la bonne séquence est activée, les lumières principales s’allument, signalant que l’énergie est restaurée.
+
+---
+
+### *Épreuve 2 : "Réparer les circuits – Débrancher les câbles colorés"*
+- *Narration :* Des circuits corrompus provoquent des surcharges. Les joueurs doivent localiser et débrancher les câbles défectueux pour stabiliser le laboratoire.
+- *Mécanique :*
+  - Plusieurs câbles de couleurs différentes sont connectés à un panneau. Les joueurs doivent suivre un schéma pour débrancher les bons câbles dans le bon ordre.
+- *Résultat :* Une lumière ou un son indique que les circuits sont stabilisés, ouvrant l’accès à l’épreuve suivante.
+
+---
+
+### *Épreuve 3 : "Calibration des capteurs – Capteur de poids"*
+- *Narration :* Le système de sécurité du laboratoire nécessite un calibrage des capteurs. Les joueurs doivent équilibrer des poids sur une balance pour obtenir une mesure précise.
+- *Mécanique :*
+  - Les joueurs disposent de plusieurs objets de poids différents et doivent atteindre un poids cible affiché sur un écran.
+- *Résultat :* Une fois le poids exact atteint, une lumière verte s’allume et débloque l’accès à Nova.
+
+---
+
+### *Épreuve 4 : "Interagir avec Nova – Parler/Toucher Pepper"*
+- *Narration :* Nova, sous la forme d’un robot Pepper, teste vos intentions. Pour gagner sa confiance, vous devez répondre à ses énigmes et suivre ses instructions.
+- *Mécanique :*
+  - Pepper pose des questions (via API OpenAI) ou demande des interactions simples (toucher sa tête, sa main, etc.).
+- *Résultat :* Une fois les bonnes réponses données, Pepper délivre un indice pour la prochaine étape.
+
+---
+
+### *Épreuve 5 : "Surveillance par drone – QR Code"*
+- *Narration :* Nova a caché des données critiques dans une zone surveillée par un drone. Vous devez guider le drone pour scanner un QR Code et récupérer les informations.
+- *Mécanique :*
+  - Les joueurs contrôlent un drone pour explorer une zone et scanner un QR Code visible uniquement depuis une position précise.
+- *Résultat :* Le QR Code révèle un code ou un indice pour l’épreuve suivante.
+
+---
+
+### *Épreuve 6 : "Labyrinthe mécanique – Récupérer l’objet clé"*
+- *Narration :* Une pièce essentielle au redémarrage de Nova est tombée dans un labyrinthe complexe. Vous devez la récupérer en suivant les instructions logiques fournies par Pepper.
+- *Mécanique :*
+  - Les joueurs utilisent une tablette ou Pepper pour contrôler un robot qui doit naviguer dans un labyrinthe et attraper un objet.
+- *Résultat :* Une fois l’objet récupéré, il peut être utilisé dans l’épreuve suivante.
+
+---
+
+### *Épreuve 7 : "Refroidir le laboratoire – Hélice et LED (Souffle)"*
+- *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
+- *Mécanique :*
+  - Les joueurs soufflent dans une hélice équipée d’un capteur de flux d’air. Les LEDs indiquent la progression.
+- *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
+
+---
+
+### *Épreuve 8 : "Synchronisation des écrans – STM32 Display"*
+- *Narration :* Pour accéder au système central de Nova, vous devez synchroniser deux écrans. Une personne doit lire les bons symboles et l’autre les sélectionner correctement.
+- *Mécanique :*
+  - Deux écrans STM32 affichent des symboles différents. Les joueurs doivent communiquer pour appuyer sur les bons symboles dans le bon ordre.
+- *Résultat :* Une fois synchronisés, une porte ou une lumière s’ouvre, permettant d’accéder au coffre.
+
+---
+
+### *Épreuve 9 : "Réactiver Nova – Coffre à combinaison (servo)"*
+- *Narration :* La clé pour réactiver Nova est enfermée dans un coffre verrouillé. C’est la dernière étape !
+- *Mécanique :*
+  - Le coffre est équipé d’un servo motorisé et s’ouvre uniquement lorsque les joueurs trouvent la bonne combinaison. Les indices pour le code ont été disséminés dans les épreuves précédentes.
+- *Résultat :* Une fois le coffre ouvert, les joueurs recoivent des bonbons.
+
