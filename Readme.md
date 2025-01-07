@@ -81,3 +81,14 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
   - Le coffre est équipé d’un servo motorisé et s’ouvre uniquement lorsque les joueurs trouvent la bonne combinaison. Les indices pour le code ont été disséminés dans les épreuves précédentes.
 - *Résultat :* Une fois le coffre ouvert, les joueurs recoivent des bonbons.
 
+### Répartition : 
+
+- Epreuve 1 : Chahan et Tom
+- Epreuve 2 : Alice et Julie
+- Epreuve 3 : Alice et Julie
+- Epreuve 4 : Heather
+- Epreuve 5 : Tom et Chahan
+- Epreuve 6 : Heather et Lauria
+- Epreuve 7 : Lauria
+- Epreuve 8 : 
+- Epreuve 9 : 
