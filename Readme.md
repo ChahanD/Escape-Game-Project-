@@ -92,3 +92,22 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
 - Epreuve 7 : Lauria
 - Epreuve 8 : 
 - Epreuve 9 : 
+
+
+
+# Interfaces user et dev
+
+## Serveur Mqqt
+Pour publish dans le topic `escape_game/challenges`:
+
+    mosquitto_pub -h 192.168.1.120 -t "escape_game/challenges" -m "message_to_send"
+
+Commandes possibles dans le topic :
+
+ - start : démarrage du compteur à rebours
+ - fail : retrait de 5 minutes sur le compteur
+ - challenge_x : challenge validé
+ - challenge_10 : coffre ouvert -> arrêt compteur
+
+Sur Arduino pour les personnes ayant des esp32 :
+
