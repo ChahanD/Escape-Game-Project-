@@ -67,6 +67,7 @@ def start_timer():
     global timer_running, start_pressed
     timer_running = True
     start_pressed = True
+    publish_message("start")
 
 # Fonction pour arrêter le timer
 def stop_timer():
@@ -97,6 +98,9 @@ def start_mqtt():
     mqtt_client.subscribe("escape_game/challenges")  # Remplacez par votre topic
     mqtt_client.loop_forever()
 
+def publish_message(message):
+    mqtt_client.publish("escape_game/challenges", message)
+
 # Compte à rebours
 def countdown():
     global remaining_time, timer_running, start_pressed
@@ -112,7 +116,7 @@ def countdown():
 
 # Interface Tkinter
 root = tk.Tk()
-root.title("Escape Game")
+root.title("Escape Game Dev Interface")
 root.geometry("2000x1000")
 
 
@@ -144,7 +148,7 @@ for i, challenge_id in enumerate(challenges):
     challenges[challenge_id]["image_resolved"] = ImageTk.PhotoImage(image_resolved)
 
     # Créer un label pour afficher les images
-    label = tk.Label(challenges_frame, image=challenges[challenge_id]["image_before"], bg="white")
+    label = tk.Label(challenges_frame, image=challenges[challenge_id]["image_before"], bg="white", borderwidth=0)
     label.grid(row=0, column=i, padx=10, pady=10)
     challenge_labels[challenge_id] = label
 
