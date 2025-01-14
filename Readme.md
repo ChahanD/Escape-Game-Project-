@@ -109,5 +109,114 @@ Commandes possibles dans le topic :
  - challenge_x : challenge validé
  - challenge_10 : coffre ouvert -> arrêt compteur
 
+Lorsque l'utilisateur gagne votre épreuve, il faut m'envoyer "challenge_x" avec x le numéro de votre épreuve :
+
+    # Jeu de LEDS
+    "challenge_1"
+
+    # Débrancher les câbles colorés
+    "challenge_2"
+    "fail" pour retirer 5 minutes
+
+    # Capteur de poids
+    "challenge_3"
+
+    # Drone
+    "challenge_4"
+
+    # Labyrinth
+    "challenge_5"
+
+    # Hélice
+    "challenge_6"
+
+    # Rapport cyclique
+    "challenge_7"
+
+    # Ecrans symboles
+    "challenge_8"
+
+    # Vision par ordinateur
+    "challenge_9"
+
+    # Coffre avec cervo
+    "challenge_10"
+
+
 Sur Arduino pour les personnes ayant des esp32 :
 
+```cpp
+#include <WiFi.h>
+#include <PubSubClient.h>
+
+// Informations WiFi
+const char* ssid = "CPE@IDIoTsLab";
+const char* password = "Rob4student";
+
+// Informations du serveur MQTT
+const char* mqtt_server = "192.168.1.120";
+const int mqtt_port = 1883;  // Port MQTT par défaut
+const char* mqtt_topic = "escape_game/challenges";
+
+// Création des objets WiFi et MQTT
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+// Fonction de connexion WiFi
+void setup_wifi() {
+  Serial.print("Connexion au WiFi...");
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.print(".");
+  }
+  Serial.println("Connecté au WiFi");
+}
+
+// Fonction de connexion au serveur MQTT
+void reconnect() {
+  while (!client.connected()) {
+    Serial.print("Tentative de connexion au serveur MQTT...");
+    
+    // Tentative de connexion
+    if (client.connect("ESP32Client", mqtt_user, mqtt_password)) {
+      Serial.println("Connecté au serveur MQTT");
+    } else {
+      Serial.print("Échec, code d'erreur = ");
+      Serial.print(client.state());
+      delay(5000);
+    }
+  }
+}
+
+void setup() {
+  // Initialisation de la communication série
+  Serial.begin(115200);
+  
+  // Connexion au WiFi
+  setup_wifi();
+  
+  // Initialisation du client MQTT
+  client.setServer(mqtt_server, mqtt_port);
+}
+
+void loop() {
+  // Assurez-vous que la connexion MQTT est toujours active
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop();
+  
+  // Message à envoyer
+  String message = "challenge_x";
+  
+  // Envoi du message MQTT
+  if (client.publish(mqtt_topic, message.c_str())) {
+    Serial.println("Message envoyé avec succès");
+  } else {
+    Serial.println("Échec de l'envoi du message");
+  }
+}
+
+```
