@@ -1,3 +1,6 @@
+#include <WiFi.h>
+#include <PubSubClient.h>
+
 int led1 = 23;
 int led2 = 22;
 int led3 = 21;
@@ -10,6 +13,17 @@ int counter=0;
 int randomansw[8];
 int answer[8];
 int numbcycle=1;
+
+// Remplissez avec vos informations réseau
+const char* ssid = "CPE@IDIoTsLab"; // Nom de votre réseau Wi-Fi
+const char* password = "Rob4student"; // Mot de passe Wi-Fi
+
+// Broker MQTT (ici avec un broker local, mais vous pouvez utiliser des brokers publics comme test.mosquitto.org)
+const char* mqtt_server = "192.168.1.120"; // Exemple : "test.mosquitto.org"
+const int mqtt_port = 1883; // Port du broker MQTT (par défaut 1883)
+
+WiFiClient espClient; // Client Wi-Fi
+PubSubClient client(espClient); // Client MQTT
 
 void setup() {
   randomSeed(analogRead(0));
@@ -25,9 +39,45 @@ void setup() {
   pinMode(but2,INPUT);
   pinMode(but3,INPUT);
   pinMode(but4,INPUT);
+  setup_wifi(); // Connexion au Wi-Fi
+  client.setServer(mqtt_server, mqtt_port); // Configuration du serveur MQTT
+}
+// Fonction de connexion Wi-Fi
+void setup_wifi() {
+ delay(10);
+ // Connexion au réseau Wi-Fi
+ WiFi.begin(ssid, password);
+ 
+ while (WiFi.status() != WL_CONNECTED) {
+ delay(1000);
+ }
+}
+
+// Fonction de connexion au broker MQTT
+void reconnect() {
+ // Boucle jusqu'à ce que l'ESP32 soit connecté au broker MQTT
+ while (!client.connected()) {
+ if (client.connect("ESP32Client")) {
+ } else {
+ delay(5000);
+ }
+ }
+}
+
+// Fonction de publication du message MQTT
+void publishMessage(String message) {
+ if (client.publish("escape_game/challenges", message.c_str())) {
+ } else {
+ }
 }
 
 void loop() {
+  // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
+ if (!client.connected()) {
+ reconnect();
+ }
+ client.loop(); // Gère la communication avec le broker MQTT
+
   digitalWrite(led1,LOW);
   digitalWrite(led2,LOW);
   digitalWrite(led3,LOW);
@@ -157,6 +207,7 @@ bool verif(){
 
 void victoire() {
   bool fini=true;
+  publishMessage("challenge_1");
   while(fini){
     for (int i=0; i<=3;i++){
       digitalWrite(led1,HIGH);
