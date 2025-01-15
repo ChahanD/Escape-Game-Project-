@@ -18,23 +18,26 @@ net = cv2.dnn.readNet(MODEL_WEIGHTS, MODEL_CFG)
 camera = cv2.VideoCapture(0)  # l'indice indique la caméra à utiliser 
 camera.set(cv2.CAP_PROP_FRAME_WIDTH, 800) 
 camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 600)
+camera.set(cv2.CAP_PROP_BRIGHTNESS, 200)  # Valeur entre 0 et 255
+
 
 # param de détection
 CONFIDENCE_THRESHOLD = 0.5  # seuil confiance pour la détection
-NMS_THRESHOLD = 0.4         # seuil pour Non-Maximum Suppression (NMS)
+NMS_THRESHOLD = 0.4      # seuil pour Non-Maximum Suppression (NMS)
 
 # objet à trouver sur l'écran et leur zone
 objects_to_find = {
-    "bear": "top_left",
-    "zebra": "bottom_right",
-    "bird": "bottom_left"
+    "bear": "left",
+    "zebra": "middle",
+    "giraffe": "right"
 }
 
 # zones de détection pour chaque objet
 zones = {
-    "top_left": (0, 0, 800, 300),  # Haut à gauche
-    "bottom_left": (0, 300, 400, 600),  # Bas à gauche
-    "bottom_right": (400, 300, 800, 600)  # Bas à droite
+    "left": (0, 0, 400, 600),  # Gauche
+    "middle": (200, 0, 600, 600),  # Milieu
+    "right": (400, 0, 800, 600),  # Droite
+
 }
 
 found_objects = set()  # objets trouvés dans les bonnes zones
@@ -75,7 +78,7 @@ while True:
         # prétraitement de l'image pour YOLO
         height, width = frame.shape[:2]
         # création d'un blob d'image pour YOLO
-        blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416), swapRB=True, crop=False)
+        blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (608, 608), swapRB=True, crop=False)
         net.setInput(blob) # entrée du réseau YOLO
         layer_names = net.getUnconnectedOutLayersNames()
         outputs = net.forward(layer_names)

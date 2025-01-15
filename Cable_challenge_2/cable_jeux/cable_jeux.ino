@@ -28,7 +28,7 @@ void setup() {
   tft.setTextColor(TFT_WHITE, TFT_BLACK);  // texte blanc sur fond noir
 
   // message d'attente
-  afficherMessage("Branchez les cables");
+  afficherMessage("Branchez", "les cables");
 }
 
 void loop() {
@@ -52,9 +52,11 @@ void afficherMessage(String ligne1, String ligne2) {
   tft.fillScreen(TFT_BLACK);  // effacer l'écran avant d'afficher le texte
   tft.setTextSize(2);  // ajuster la taille pour une bonne lisibilité
 
-  // afficher la première ligne
-  tft.drawString(ligne1, tft.width() / 2, tft.height() / 2 - 10);  // Ligne 1 au-dessus du centre
+  int decalageX = 15;  // décalage vers la droite en pixels
 
-  // afficher la deuxième ligne
-  tft.drawString(ligne2, tft.width() / 2, tft.height() / 2 + 10);  // Ligne 2 en dessous du centre
+  // afficher la première ligne
+  tft.drawString(ligne1, (tft.width() / 2) + decalageX, tft.height() / 2 - 25);
+
+  // Afficher la deuxième ligne
+  tft.drawString(ligne2, (tft.width() / 2) + decalageX, tft.height() / 2 + 5);
 }

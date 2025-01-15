@@ -88,14 +88,14 @@ void loop() {
 
 // fonction pour servo / ouvrir le coffre 
 void ouvrirCoffre() {
-  servo.write(90);  
+  servo.write(0);  
   coffreOuvert = true;
   Serial.println("Coffre ouvert.");
 }
 
 // fonction pour fermer coffre
 void fermezCoffre() {
-  servo.write(0);   
+  servo.write(90);   
   coffreOuvert = false;
   Serial.println("Coffre fermé.");
 }
