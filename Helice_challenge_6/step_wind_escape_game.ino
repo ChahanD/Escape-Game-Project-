@@ -1,18 +1,13 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
 
-int led1 = 23;
-int led2 = 22;
-int led3 = 21;
-int led4 = 7;
-int but1 = 16;
-int but2 = 19;
-int but3 = 20;
-int but4 = 6;
-int counter=0;
-int randomansw[8];
-int answer[8];
-int numbcycle=1;
+
+const int ledPins[] = {16,19,7,21,22,20};
+const int numLed = 6;
+const int pinVolt = 4;
+
+bool win = false; // Variable pour vérifier l'état des LEDs
+
 
 // Remplissez avec vos informations réseau
 const char* ssid = "CPE@IDIoTsLab"; // Nom de votre réseau Wi-Fi
@@ -25,344 +20,131 @@ const int mqtt_port = 1883; // Port du broker MQTT (par défaut 1883)
 WiFiClient espClient; // Client Wi-Fi
 PubSubClient client(espClient); // Client MQTT
 
+
 void setup() {
-  randomSeed(analogRead(0));
-  randomansw[0]=random(1,5);
-  randomansw[1]=random(1,5);
-  randomansw[2]=random(1,5);
-  randomansw[3]=random(1,5);
-  pinMode(led1,OUTPUT);
-  pinMode(led2,OUTPUT);
-  pinMode(led3,OUTPUT);
-  pinMode(led4,OUTPUT);
-  pinMode(but1,INPUT);
-  pinMode(but2,INPUT);
-  pinMode(but3,INPUT);
-  pinMode(but4,INPUT);
-  setup_wifi(); // Connexion au Wi-Fi
-  client.setServer(mqtt_server, mqtt_port); // Configuration du serveur MQTT
+ for (int i = 0; i< numLed; i++){
+ pinMode(ledPins[i], OUTPUT);
+ digitalWrite(ledPins[i], LOW);
+ }
+ pinMode(pinVolt, INPUT);
+ Serial.begin(115200);
+ //setup_wifi(); // Connexion au Wi-Fi
+ //client.setServer(mqtt_server, mqtt_port); // Configuration du serveur MQTT
 }
+
+
 // Fonction de connexion Wi-Fi
 void setup_wifi() {
  delay(10);
  // Connexion au réseau Wi-Fi
+ Serial.print("Connexion au WiFi...");
  WiFi.begin(ssid, password);
  
  while (WiFi.status() != WL_CONNECTED) {
  delay(1000);
+ Serial.print(".");
  }
+ Serial.println("Connecté au WiFi");
 }
 
 // Fonction de connexion au broker MQTT
 void reconnect() {
  // Boucle jusqu'à ce que l'ESP32 soit connecté au broker MQTT
  while (!client.connected()) {
+ Serial.print("Connexion au broker MQTT...");
  if (client.connect("ESP32Client")) {
+ Serial.println("Connecté au broker");
  } else {
+ Serial.print("Erreur, tentative dans 5 secondes...");
  delay(5000);
  }
  }
 }
 
 // Fonction de publication du message MQTT
-void publishMessage(String message) {
+void publishMessage() {
+ String message = "challenge_6"; // Message à envoyer
  if (client.publish("escape_game/challenges", message.c_str())) {
+ Serial.println("Message envoyé avec succès");
  } else {
+ Serial.println("Erreur d'envoi du message");
  }
 }
 
-void loop() {
-  // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
- if (!client.connected()) {
- reconnect();
+
+
+
+void loop(){
+ float Voltage = analogRead(pinVolt);
+
+ Serial.println("tension");
+ Serial.print(Voltage);
+
+ // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
+ //if (!client.connected()) {
+ //reconnect();
+ //}
+ //client.loop(); // Gère la communication avec le broker MQTT
+
+ 
+ manageLeds(Voltage);
+ delay(10);
+}
+
+
+void victoire(){ 
+ // Si les 6 LEDs restent allumées pendant plus de 3 secondes, afficher "gagner"
+ if (win) {
+ Serial.println("Gagner");
+ //publishMessage();
+ blinkAllLeds(3); // Clignote 3 fois toutes les LEDs
+ delay(3000); // Attendre que "gagner" soit lu
+ resetLeds(); // Réinitialiser les LEDs
  }
- client.loop(); // Gère la communication avec le broker MQTT
-
-  digitalWrite(led1,LOW);
-  digitalWrite(led2,LOW);
-  digitalWrite(led3,LOW);
-  digitalWrite(led4,LOW);
-  if (digitalRead(but1)==HIGH){
-    answering();
-  }
-  if (digitalRead(but2)==HIGH){
-    answering();
-  }
-  if (digitalRead(but3)==HIGH){
-    answering();
-  }
-  if (digitalRead(but4)==HIGH){
-    answering();
-  }
-  else{
-    if (counter==50){
-      cycle();
-      counter=0;
-    }
-    counter=counter+1;
-    delay(100);
-  }
-}
-
-void answering(){
-  int counteransw=0;
-  while(true){
-      if (digitalRead(but1)==HIGH){
-      digitalWrite(led1,HIGH);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(500);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      counter=0;
-      answer[counteransw]=1;
-      counteransw=counteransw+1;
-    }
-    if (digitalRead(but2)==HIGH){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,HIGH);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(500);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      counter=0;
-      answer[counteransw]=2;
-      counteransw=counteransw+1;
-    }
-    if (digitalRead(but3)==HIGH){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,HIGH);
-      digitalWrite(led4,LOW);
-      delay(500);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      counter=0;
-      answer[counteransw]=3;
-      counteransw=counteransw+1;
-    }
-    if (digitalRead(but4)==HIGH){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,HIGH);
-      delay(500);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      counter=0;
-      answer[counteransw]=4;
-      counteransw=counteransw+1;
-    }
-    else{
-      if (counter==10){
-        if (verif()){
-          numbcycle=numbcycle+1;
-          victoire();
-          newcycle();
-          break;
-        }
-        else{
-          defeat();
-          break;                                                                    
-        }
-      }
-      counter=counter+1;
-      delay(100);
-    }
-  }
-}
-
-bool verif(){
-  bool goodansw=true;
-  int len;
-  switch(numbcycle){
-    case 1:
-      len=3;
-      break;
-    case 2:
-      len=5;
-      break;
-    case 3:
-      len=7;
-      break;   
-  }
-  for (int i=0; i<=len;i++){
-    if (randomansw[i] != answer[i]){
-      goodansw=false;
-    }
-  }
-  return goodansw;  
 
 }
 
-void victoire() {
-  bool fini=true;
-  publishMessage("challenge_1");
-  while(fini){
-    for (int i=0; i<=3;i++){
-      digitalWrite(led1,HIGH);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,HIGH);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,HIGH);
-      digitalWrite(led4,LOW);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,HIGH);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,HIGH);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,HIGH);
-      digitalWrite(led4,LOW);
-      delay(100);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,HIGH);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(100);
-      digitalWrite(led1,HIGH);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(100);
-      if(numbcycle!=4){
-        fini=false;
-      }
-    }
-  }
+void manageLeds(float Voltage) {
+ // Gérer l'état des LEDs en fonction de la tension lue
+ bool ledsState[numLed] = {false, false, false, false, false, false}; // Tableau pour suivre l'état des LEDs
+
+
+ 
+ if (Voltage >= 1013) ledsState[0] = true;
+ if (Voltage >= 1520) ledsState[1] = true;
+ if (Voltage >= 2030) ledsState[2] = true;
+ if (Voltage >= 2520) ledsState[3] = true;
+ if (Voltage >= 3053) ledsState[4] = true;
+ if (Voltage >= 3524) ledsState[5] = true;
+
+ // Allume ou éteint les LEDs en fonction de l'état du tableau
+ for (int i = 0; i < numLed; i++) {
+ digitalWrite(ledPins[i], ledsState[i] ? HIGH : LOW);
+ }
+
+ // Vérifier si les 6 LEDs sont allumées pendant plus de 3 secondes
+ if (ledsState[0] && ledsState[1] && ledsState[2] && ledsState[3] && ledsState[4] && ledsState[5]) {
+ win = true; // Si les LEDs sont allumées, on démarre le timer
+ victoire();
+ }
+}
+void blinkAllLeds(int times) {
+ for (int i = 0; i < times; i++) {
+ for (int j = 0; j < numLed; j++) {
+ digitalWrite(ledPins[j], HIGH); // Allume toutes les LEDs
+ }
+ delay(500); // Attendre un peu
+ for (int j = 0; j < numLed; j++) {
+ digitalWrite(ledPins[j], LOW); // Éteindre toutes les LEDs
+ }
+ delay(500); // Attendre encore
+ }
 }
 
-void newcycle(){
-  int len;
-  switch(numbcycle){
-    case 1:
-      len=3;
-      break;
-    case 2:
-      len=5;
-      break;
-    case 3:
-      len=7;
-      break;   
-  }
-  for (int i=0; i<=len;i++){
-      randomansw[i]=random(1,5);
-  }
-
-}
-
-void defeat(){
-  digitalWrite(led1,HIGH);
-  digitalWrite(led2,HIGH);
-  digitalWrite(led3,HIGH);
-  digitalWrite(led4,HIGH);
-  delay(1000);
-  digitalWrite(led1,LOW);
-  digitalWrite(led2,LOW);
-  digitalWrite(led3,LOW);
-  digitalWrite(led4,LOW);
-  delay(500);
-  digitalWrite(led1,HIGH);
-  digitalWrite(led2,HIGH);
-  digitalWrite(led3,HIGH);
-  digitalWrite(led4,HIGH);
-  delay(1000);
-  digitalWrite(led1,LOW);
-  digitalWrite(led2,LOW);
-  digitalWrite(led3,LOW);
-  digitalWrite(led4,LOW);
-  delay(500);
-  numbcycle=1;
-  newcycle();
-}
-
-void cycle(){
-  int delaytime=500;
-  int len;
-  switch(numbcycle){
-    case 1:
-      len=3;
-      break;
-    case 2:
-      len=5;
-      break;
-    case 3:
-      len=7;
-      break;   
-  }
-  for (int i=0; i<=len;i++){
-    if (randomansw[i]==1){
-      digitalWrite(led1,HIGH);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime/2);
-    }
-    if (randomansw[i]==2){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,HIGH);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime/2);
-    }
-    if (randomansw[i]==3){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,HIGH);
-      digitalWrite(led4,LOW);
-      delay(delaytime);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime/2);
-    }
-    if (randomansw[i]==4){
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,HIGH);
-      delay(delaytime);
-      digitalWrite(led1,LOW);
-      digitalWrite(led2,LOW);
-      digitalWrite(led3,LOW);
-      digitalWrite(led4,LOW);
-      delay(delaytime/2);
-    }
-  }
+void resetLeds() {
+ // Éteindre toutes les LEDs
+ for (int i = 0; i < numLed; i++) {
+ digitalWrite(ledPins[i], LOW);
+ }
+ delay(500); // Attendre un peu avant de recommencer
 }
