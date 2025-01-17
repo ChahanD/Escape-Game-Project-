@@ -68,7 +68,7 @@ void reconnect() {
 
 // Fonction de publication du message MQTT
 void publishMessage() {
- String message = "challenge_6"; // Message à envoyer
+ String message = "challenge_5"; // Message à envoyer
  if (client.publish("escape_game/challenges", message.c_str())) {
  Serial.println("Message envoyé avec succès");
  sent = true;
