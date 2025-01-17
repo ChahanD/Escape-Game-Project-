@@ -192,7 +192,6 @@ clue_label_user.grid(row=2, column=0, columnspan=10)
 
 # Boutons pour valider les challenges en cas de panne capteur sur une des épreuves
 for i, challenge_id in enumerate(challenges):
-    print(i, challenge_id)
     challenge_btn = tk.Button(
         root, 
         text=f"{challenge_id}", 
