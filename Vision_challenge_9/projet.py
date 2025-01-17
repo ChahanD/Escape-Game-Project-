@@ -1,6 +1,8 @@
+
 import time
 import cv2
 import numpy as np
+import paho.mqtt.client as mqtt
 
 # fichiers YOLO (je suis parti du code du prof dans le module de vision TP classification)
 MODEL_CFG = "file/yolov3.cfg"
@@ -15,15 +17,14 @@ with open(COCO_NAMES, "r") as f:
 net = cv2.dnn.readNet(MODEL_WEIGHTS, MODEL_CFG)
 
 # init capture webcam
-camera = cv2.VideoCapture(0)  # l'indice indique la caméra à utiliser 
-camera.set(cv2.CAP_PROP_FRAME_WIDTH, 800) 
+camera = cv2.VideoCapture(2)  # l'indice indique la caméra à utiliser
+camera.set(cv2.CAP_PROP_FRAME_WIDTH, 800)
 camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 600)
-camera.set(cv2.CAP_PROP_BRIGHTNESS, 200)  # Valeur entre 0 et 255
-
+camera.set(cv2.CAP_PROP_BRIGHTNESS, 0)  # valeur entre 0 et 255
 
 # param de détection
-CONFIDENCE_THRESHOLD = 0.5  # seuil confiance pour la détection
-NMS_THRESHOLD = 0.4      # seuil pour Non-Maximum Suppression (NMS)
+CONFIDENCE_THRESHOLD = 0.4  # seuil confiance pour la détection
+NMS_THRESHOLD = 0.4      # seuil pour non-maximum suppression (NMS)
 
 # objet à trouver sur l'écran et leur zone
 objects_to_find = {
@@ -34,18 +35,17 @@ objects_to_find = {
 
 # zones de détection pour chaque objet
 zones = {
-    "left": (0, 0, 400, 600),  # Gauche
-    "middle": (200, 0, 600, 600),  # Milieu
-    "right": (400, 0, 800, 600),  # Droite
-
+    "left": (0, 0, 400, 600),  # gauche
+    "middle": (200, 0, 600, 600),  # milieu
+    "right": (400, 0, 800, 600),  # droite
 }
 
 found_objects = set()  # objets trouvés dans les bonnes zones
 task_completed = False  # indicateur de tâche terminée
 
-# Chrono
+# chrono
 start_time = time.time()
-max_time = 120 
+max_time = 120
 time_expired = False  # indicateur de fin de temps
 
 # fonction chrono
@@ -54,7 +54,7 @@ def display_timer(start_time, max_time):
     remaining_time = max(0, max_time - elapsed_time)
     minutes = int(remaining_time // 60)
     seconds = int(remaining_time % 60)
-    return f"Time Left: {minutes:02}:{seconds:02}"
+    return f"time left: {minutes:02}:{seconds:02}"
 
 # fonction pour vérifier si un objet est dans une zone
 def is_in_zone(x, y, w, h, zone):
@@ -63,23 +63,36 @@ def is_in_zone(x, y, w, h, zone):
     center_y = y + h // 2
     return x_min <= center_x <= x_max and y_min <= center_y <= y_max
 
+# configuration mqtt
+broker_address = "192.168.1.227"
+broker_port = 1883
+username = "escape"
+password = "game"
+topic = "escape_game/challenges"
+
+# création du client mqtt
+client = mqtt.Client()
+client.username_pw_set(username, password)
+client.connect(broker_address, broker_port, 60)
+
 # tant que la caméra est ouverte, on capture les images
 while True:
     ret, frame = camera.read()
     if not ret:
-        print("Erreur : Impossible de capturer la vidéo.")
+        print("erreur : impossible de capturer la vidéo.")
         break
 
     # vérifier si la tâche est terminée ou si le temps est écoulé
     if not task_completed and time.time() - start_time > max_time:
         time_expired = True
+        client.publish(topic, "fail")  # publier échec
 
     if not task_completed and not time_expired:
-        # prétraitement de l'image pour YOLO
+        # prétraitement de l'image pour yolo
         height, width = frame.shape[:2]
-        # création d'un blob d'image pour YOLO
+        # création d'un blob d'image pour yolo
         blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (608, 608), swapRB=True, crop=False)
-        net.setInput(blob) # entrée du réseau YOLO
+        net.setInput(blob)  # entrée du réseau yolo
         layer_names = net.getUnconnectedOutLayersNames()
         outputs = net.forward(layer_names)
 
@@ -120,9 +133,9 @@ while True:
                 confidence = confidences[i]
 
                 # couleur pour les objets cibles et non-cibles
-                color = (0, 255, 0) if label in objects_to_find else (255, 0, 0) # vert si cible, rouge sinon
-                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2) 
-                cv2.putText(frame, f"{label}: {confidence:.2f}", 
+                color = (0, 255, 0) if label in objects_to_find else (255, 0, 0)  # vert si cible, rouge sinon
+                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
+                cv2.putText(frame, f"{label}: {confidence:.2f}",
                             (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
 
                 # vérif si l'objet est dans sa zone définie
@@ -132,22 +145,23 @@ while True:
         # vérif si tous les objets sont dans leurs zones
         if zone_objects == set(objects_to_find.keys()):
             task_completed = True
-            print("Félicitations ! Tous les objets sont dans leurs zones respectives.")
+            print("félicitations ! tous les objets sont dans leurs zones respectives.")
+            client.publish(topic, "challenge_9")  # publier réussite
 
     # affichage texte approprié
     if task_completed:
-        cv2.putText(frame, "Felicitation! Passez a l'epreuve suivante.", (50, 50), 
+        cv2.putText(frame, "felicitation! passez a l'epreuve suivante.", (50, 50),
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
     elif time_expired:
-        cv2.putText(frame, "Game Over", (width // 2 - 100, height // 2), 
+        cv2.putText(frame, "game over", (width // 2 - 100, height // 2),
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
     else:
         # affichage chronomètre
-        cv2.putText(frame, display_timer(start_time, max_time), (10, height - 10), 
+        cv2.putText(frame, display_timer(start_time, max_time), (10, height - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
 
     # affichage vidéo
-    cv2.imshow("Object Detection", frame)
+    cv2.imshow("object detection", frame)
 
     # quitter avec 'q'
     if cv2.waitKey(1) & 0xFF == ord('q'):
