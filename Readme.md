@@ -98,15 +98,13 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
 # Interfaces user et dev
 
 ## Serveur Mqqt
-Pour publish dans le topic `escape_game/challenges`:
+On utilise un ESP32 comme serveur mqqt en passant par le réseau wifi de la salle de robotique.
 
-    mosquitto_pub -h 192.168.1.120 -t "escape_game/challenges" -m "message_to_send"
-
-Commandes possibles dans le topic :
+Commandes possibles dans le topic `escape_game/challenges` :
 
  - start : démarrage du compteur à rebours
  - fail : retrait de 5 minutes sur le compteur
- - challenge_x : challenge validé
+ - challenge_x : challenge validé et indices
  - challenge_10 : coffre ouvert -> arrêt compteur
 
 Lorsque l'utilisateur gagne votre épreuve, il faut m'envoyer "challenge_x" avec x le numéro de votre épreuve :
@@ -130,8 +128,9 @@ Lorsque l'utilisateur gagne votre épreuve, il faut m'envoyer "challenge_x" avec
     # Hélice
     "challenge_6"
 
-    # Rapport cyclique
+    # Fil rouge
     "challenge_7"
+    "fail_fil_rouge" pour retirer 5 secondes
 
     # Ecrans symboles
     "challenge_8"
@@ -153,70 +152,81 @@ Sur Arduino pour les personnes ayant des esp32 :
 const char* ssid = "CPE@IDIoTsLab";
 const char* password = "Rob4student";
 
-// Informations du serveur MQTT
-const char* mqtt_server = "192.168.1.120";
-const int mqtt_port = 1883;  // Port MQTT par défaut
-const char* mqtt_topic = "escape_game/challenges";
+// Broker MQTT
+const char* mqtt_server = "192.168.1.227";
+const int mqtt_port = 1883; // Port du broker MQTT
+
+const char* mqtt_username = "escape";
+const char* mqtt_password = "game";
 
 // Création des objets WiFi et MQTT
 WiFiClient espClient;
 PubSubClient client(espClient);
 
-// Fonction de connexion WiFi
+void setup(){
+  setup_wifi();
+  client.setServer(mqtt_server, 1883);
+}
+
 void setup_wifi() {
-  Serial.print("Connexion au WiFi...");
+  delay(10);
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+
   WiFi.begin(ssid, password);
 
   while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
+    delay(500);
     Serial.print(".");
   }
-  Serial.println("Connecté au WiFi");
+
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
 }
 
-// Fonction de connexion au serveur MQTT
 void reconnect() {
+  // Loop until we're reconnected
   while (!client.connected()) {
-    Serial.print("Tentative de connexion au serveur MQTT...");
-    
-    // Tentative de connexion
-    if (client.connect("ESP32Client", mqtt_user, mqtt_password)) {
-      Serial.println("Connecté au serveur MQTT");
+    Serial.print("Attempting MQTT connection...");
+    // Attempt to connect
+     if (client.connect("ESP32Client", mqtt_username, mqtt_password)) { 
+      Serial.println("connected");
     } else {
-      Serial.print("Échec, code d'erreur = ");
+      Serial.print("failed, rc=");
       Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+      // Wait 5 seconds before retrying
       delay(5000);
     }
   }
 }
 
-void setup() {
-  // Initialisation de la communication série
-  Serial.begin(115200);
-  
-  // Connexion au WiFi
-  setup_wifi();
-  
-  // Initialisation du client MQTT
-  client.setServer(mqtt_server, mqtt_port);
+// Fonction de publication du message MQTT
+void publishMessage(String message) {
+ if (client.publish("escape_game/challenges", message.c_str())) {
+ Serial.println("Message envoyé avec succès");
+ } else {
+ Serial.println("Erreur d'envoi du message");
+
+ }
 }
 
 void loop() {
-  // Assurez-vous que la connexion MQTT est toujours active
+
+  // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
   if (!client.connected()) {
-    reconnect();
+  reconnect();
   }
-  client.loop();
-  
-  // Message à envoyer
-  String message = "challenge_x";
-  
-  // Envoi du message MQTT
-  if (client.publish(mqtt_topic, message.c_str())) {
-    Serial.println("Message envoyé avec succès");
-  } else {
-    Serial.println("Échec de l'envoi du message");
-  }
+  client.loop(); // Gère la communication avec le broker MQTT
+
+  # Dans la condition de victoire, ajouter
+  publishMessage("challenge_x"); //x = votre numero de challenge
+
+
+  delay(100); // Delay for stability
 }
 
 ```
