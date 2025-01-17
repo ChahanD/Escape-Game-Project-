@@ -1,5 +1,7 @@
 #include <Keypad.h>
 #include <ESP32Servo.h>
+#include <WiFi.h>
+#include <PubSubClient.h>
 
 const byte LIGNES = 4; // 4 L
 const byte COLONNES = 3; // 3 C
@@ -31,6 +33,65 @@ bool coffreOuvert = false; // au début, coffre fermé
 const int LED_VERTE = 22;
 const int LED_ROUGE = 21;
 
+// Informations WiFi
+const char* ssid = "CPE@IDIoTsLab";
+const char* password = "Rob4student";
+
+// Broker MQTT
+const char* mqtt_server = "192.168.1.227";
+const int mqtt_port = 1883; // Port du broker MQTT
+
+const char* mqtt_username = "escape";
+const char* mqtt_password = "game";
+
+// Création des objets WiFi et MQTT
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+// Fonction pour configurer le WiFi
+void setup_wifi() {
+  delay(10);
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+// Fonction pour reconnecter au broker MQTT
+void reconnect() {
+  while (!client.connected()) {
+    Serial.print("Attempting MQTT connection...");
+    if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {
+      Serial.println("connected");
+    } else {
+      Serial.print("failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+      delay(5000);
+    }
+  }
+}
+
+// Fonction de publication du message MQTT
+void publishMessage(String message) {
+  if (client.publish("escape_game/challenges", message.c_str())) {
+    Serial.println("Message envoyé avec succès");
+  } else {
+    Serial.println("Erreur d'envoi du message");
+  }
+}
+
 void setup() {
   Serial.begin(115200); // init comm série
   Serial.println("Entrez le code secret pour ouvrir le coffre.");
@@ -43,9 +104,19 @@ void setup() {
 
   servo.attach(23); // servo à gpio 23
   servo.write(90);  // pos init (coffre fermé)
+
+  // Initialisation WiFi et MQTT
+  setup_wifi();
+  client.setServer(mqtt_server, mqtt_port);
 }
 
 void loop() {
+  // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop(); // Gère la communication avec le broker MQTT
+
   char key = keypad.getKey(); // lecture de la touche à instant t
 
   if (key) {
@@ -67,6 +138,7 @@ void loop() {
           Serial.println("Code correct ! Coffre fermé !");
           fermezCoffre(); // ferme le coffre
           allumerLed(LED_VERTE); // Allume la LED verte
+          publishMessage("challenge_ferme"); // Publie un message de fermeture
         } else {
           Serial.println("Code incorrect. Impossible de fermer le coffre.");
           allumerLed(LED_ROUGE); // Allume la LED rouge
@@ -77,6 +149,7 @@ void loop() {
           Serial.println("Code correct ! Coffre ouvert !");
           ouvrirCoffre(); // ouvre le coffre
           allumerLed(LED_VERTE); // Allume la LED verte
+          publishMessage("challenge_10"); // Publie un message de réussite
         } else {
           Serial.println("Code incorrect. Réessayez.");
           allumerLed(LED_ROUGE); // Allume la LED rouge
