@@ -98,7 +98,7 @@
 ### Hélice
 
 **Entrée** : Il faut récuperer l'hélice et la brancher au moteur \
-**Sortie** : On obtient un code à 6 chiffres permettant de récuperer le crochet de l'épreuve du fil métallique securisé par un cadenas à code
+**Sortie** : On obtient un code à 5 chiffres permettant de récuperer le crochet de l'épreuve du fil métallique securisé par un cadenas à code
 
 **Materiel** :
   - Un esp32 beetle-c6
@@ -210,7 +210,8 @@ Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x l
     # Fil métallique --> "challenge_7"
     # Ecrans symboles --> "challenge_8"
     # Vision par ordinateur --> "challenge_9"
-    # Coffre avec cervo --> "challenge_10"
+    # Pepper --> "challenge_10"
+    # Coffre avec cervo --> "challenge_11"
 
 Pour connecter les esp32 au serveur MQTT :
 

@@ -136,7 +136,7 @@ def on_message(client, userdata, msg):
         
         if message == "challenge_6":
             # Mettre à jour le label avec du texte
-            clue_text = "Voici un code qui vous sera utile : \n 149368"
+            clue_text = "Voici un code qui vous sera utile : \n 63714"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
         
