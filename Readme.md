@@ -119,7 +119,7 @@
 
 ### Fil métallique
 
-**Entrée** :  \
+**Entrée** :  Alimentation des câbles \
 **Sortie** : 
 
 **Materiel** :
@@ -177,6 +177,7 @@
 
 <img src="data_readme/coffre.jpg" width="300">
 
+------------------------------------
 
 ## Interface
 
@@ -206,7 +207,7 @@ Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x l
     # Bras scara --> "challenge_4"
     # Labyrinthe --> "challenge_5"
     # Hélice --> "challenge_6"
-    # Fil rouge --> "challenge_7"
+    # Fil métallique --> "challenge_7"
     # Ecrans symboles --> "challenge_8"
     # Vision par ordinateur --> "challenge_9"
     # Coffre avec cervo --> "challenge_10"
