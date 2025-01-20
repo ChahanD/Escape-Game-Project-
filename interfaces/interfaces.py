@@ -116,7 +116,7 @@ def on_message(client, userdata, msg):
         
         if message == "challenge_2":
             # Mettre à jour le label avec du texte
-            clue_text = "Vous aurez besoin de 5 kg !"
+            clue_text = "De combien de kg pourriez-vous avoir besoin ?"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
         if message == "challenge_3":
