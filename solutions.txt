@@ -1,0 +1,34 @@
+Jeu de LED :
+
+    Il suffit de reproduire le motif montré par les leds grâce aux boutons correspondant à chaque couleur.
+    Cheat code : on peut passer chaque niveau en restant appuyé assez longtemps sur un des boutons.
+
+Câbles de couleur
+
+    Cable rouge sur le pin 17
+    Cable vert sur le pin 25
+    Cable bleu sur le pin 38
+
+Capteur poids
+
+    Mettre 5kg sur le capteur
+
+Bras Scara
+
+Labyrinthe
+
+    Récuperez l'hélice et branchez là au moteur du boitier avec le cercle de LED
+    Les réponses voulues sont : 
+
+Hélice
+
+    Soufflez assez fort pour que toutes les LEDs s'allument
+
+Fil métallique
+
+Ecrans symboles
+
+Vision
+
+
+Coffre trésor
