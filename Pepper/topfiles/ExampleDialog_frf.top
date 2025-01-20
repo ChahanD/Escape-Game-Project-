@@ -1,0 +1,12 @@
+topic: ~qcm_instructions()
+
+language: frf
+
+# Interaction pour dire bonjour et donner les consignes
+u:(Bonjour)
+    Bonjour ! Voici les consignes pour réussir le QCM : 
+    Vous devrez répondre correctement à 10 questions.  
+    Attention, une erreur peut vous pénaliser, alors soyez prudent !  
+    N’oubliez pas : le labyrinthe contient toutes les réponses nécessaires. Bonne chance !
+u:(e:FrontTactilTouched) 
+    Le premier animal est couvert de rayure. Le deuxième animal hiberne tout l'hiver. Le troisième animal est le plus grand de la savane.

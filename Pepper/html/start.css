@@ -1,0 +1,56 @@
+/* Réinitialisation de base */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+}
+
+/* Styles pour le conteneur principal */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    text-align: center;
+}
+
+/* Style pour le titre principal */
+h1 {
+    color: #000; /* Noir */
+    font-size: 36px;
+    font-weight: bold; /* Gras */
+    margin: 0 0 80px; /* Espacement légèrement réduit */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Style pour le texte d'introduction */
+.intro-text {
+    color: #000; /* Noir */
+    font-size: 24px;
+    margin: 0 0 60px; /* Remonté légèrement */
+}
+
+/* Bouton "Commencer" */
+.start-btn {
+    background-color: #007BFF; /* Bleu élégant */
+    color: white;
+    text-decoration: none;
+    font-size: 28px; /* Plus grand */
+    padding: 20px 40px; /* Augmentation du padding */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+    margin-top: 30px; /* Remonté un peu plus */
+}
+
+.start-btn:hover {
+    background-color: #0056b3; /* Bleu plus foncé */
+    transform: scale(1.05); /* Effet d'agrandissement au survol */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}

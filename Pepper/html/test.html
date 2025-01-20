@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Page</title>
+    <script src="/libs/qimessaging/1.0/qimessaging.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            console.log("Page test.html chargée !");
+            QiSession(function (session) {
+                session.service("ALMemory").then(function (ALMemory) {
+                    console.log("Service ALMemory accessible.");
+                    ALMemory.raiseEvent("PageChanged", "test.html");
+                    console.log("Événement PageChanged levé avec : test.html");
+                }).catch(function (err) {
+                    console.error("Erreur avec ALMemory :", err);
+                });
+            }, function () {
+                console.error("Impossible de se connecter à QiSession.");
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Page de test</h1>
+</body>
+</html>

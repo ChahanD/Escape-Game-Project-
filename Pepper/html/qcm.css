@@ -1,0 +1,93 @@
+/* Réinitialisation de base */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+}
+
+/* Styles pour le conteneur principal */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Pour placer les éléments en haut */
+    padding-top: 50px; /* Décale tout vers le bas légèrement */
+    text-align: center;
+}
+
+/* Style pour le titre de la question */
+.question-title {
+    color: #007BFF; /* Bleu élégant */
+    font-size: 36px;
+    font-weight: bold; /* Gras */
+    margin: 0 0 20px; /* Espacement sous le titre réduit */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Style pour le texte de la question */
+.question-text {
+    color: #000; /* Noir */
+    font-size: 24px;
+    margin: 0 0 40px; /* Espacement plus grand sous la question */
+}
+
+/* Conteneur pour les boutons */
+.answer-buttons {
+    display: flex;
+    flex-direction: column; /* Les boutons sont empilés verticalement */
+    align-items: center;
+}
+
+/* Boutons de réponse */
+.answer-btn {
+    background-color: #007BFF; /* Bleu élégant */
+    color: white;
+    text-decoration: none;
+    font-size: 24px; /* Plus grand */
+    padding: 20px 40px; /* Boutons plus larges et plus hauts */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+    width: 300px; /* Largeur fixe pour les boutons */
+    text-align: center;
+    margin-bottom: 40px; /* Ajout d'un gros espace blanc sous chaque bouton */
+}
+
+.answer-btn:last-child {
+    margin-bottom: 0; /* Supprime l'espacement sous le dernier bouton */
+}
+
+.answer-btn:hover {
+    background-color: #0056b3; /* Bleu plus foncé */
+    transform: scale(1.05); /* Effet d'agrandissement au survol */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles pour les énigmes */
+.enigmes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espacement entre les énigmes */
+    margin-top: 20px; /* Espacement sous le titre */
+}
+
+.enigme {
+    font-size: 20px;
+    color: #000; /* Texte noir */
+    text-align: center;
+}
+
+/* Style pour le petit message */
+.small-message {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #555; /* Couleur gris clair */
+    text-align: center;
+}
+
