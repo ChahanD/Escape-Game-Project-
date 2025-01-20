@@ -186,10 +186,10 @@ On utilise un ESP32 comme serveur mqqt en passant par le réseau wifi de la sall
 
 **Spécificités** : 
 
-> Connexion au Wifi de la salle de robotique de CPE Lyon `CPE@IDIoTsLab`
-> Adresse IP de l'esp32 comme broker : `192.168.1.227`
-> Port du broker : `1883`
-> Connexion au serveur sécurisée par un nom d'utilisateur `escape` et un mot de passe `game`
+> Connexion au Wifi de la salle de robotique de CPE Lyon `CPE@IDIoTsLab`\
+> Adresse IP de l'esp32 comme broker : `192.168.1.227`\
+> Port du broker : `1883`\
+> Connexion au serveur sécurisée par un nom d'utilisateur `escape` et un mot de passe `game`\
 > Création d'un topic `escape_game/challenges`
 
 Commandes gérées par le code `interface.py` dans le topic `escape_game/challenges` :
