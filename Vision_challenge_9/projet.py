@@ -141,7 +141,7 @@ while not task_completed:
 
             if zone_objects == set(objects_to_find.keys()):
                 task_completed = True
-                client.publish(topic, "challenge_9")  # succès publié
+                client.publish(topic, "challenge_8")  # succès publié
                 print("Félicitations ! Tous les objets sont dans leurs zones respectives.")
                 break
 

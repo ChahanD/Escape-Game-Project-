@@ -122,9 +122,7 @@ def on_message(client, userdata, msg):
         if message == "challenge_3":
             # Mettre à jour le label avec du texte
             clue_text = "Pepper voudrait qu'on lui touche la tête !"
-            clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
-        if message == "challenge_4":
             liste = ["Bear", "Zebra", "Elephant", "Chair", "Table", "Lamp", "Book", "Cup", "Plate", "Phone", "Backpack", "Charger",
                      "Chicken", "Ring", "Dog", "Cat", "Bird", "Bottle", "Clock", "Mirror", "Plant", "Jacket", "Shoes", "Hat", "Ball",
                      "Couch", "Bed", "Desk", "Shelf", "Toy", "Keyboard", "Mouse", "Window", "Door", "Remote", "Camera", "Vase",
