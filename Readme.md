@@ -1,4 +1,65 @@
-## Escape Game
+# Escape Game
+
+## Epreuves
+
+### Jeu de LED
+
+### Câbles de couleur
+
+### Capteur poids
+
+### Bras Scara
+
+### Labyrinthe
+
+**Entrée** : Cette épreuve ne nécessite pas d'indices ou de matériel \
+**Sortie** : On récupère une hélice pour l'épreuve de l'hélice ainsi qu'une liste de mots pour l'épreuve du Pepper
+
+**Materiel** :
+  - Un capteur infrarouge POLOLU-1134 pour détecter la sortie de l'hélice
+  - Un esp32 beetle-c6 pour gérer le capteur
+  - Une planche de plexiglass
+  - Une planche de bois fine
+  - Une pièce imprimée en 3D pour cacher le capteur de sortie et caler l'esp32 et le capteur
+  - Des supports en bois pour tenir le labyrinthe à la verticale
+  - Des murs imprimés en 3D
+
+**Photos** :
+
+[Face]("data_readme/lab_face.jpg")
+
+[Arrière]("data_readme/lab_back.jpg")
+
+### Pepper
+
+### Hélice
+
+**Entrée** : Il faut récuperer l'hélice et la brancher au moteur \
+**Sortie** : On obtient un code à 6 chiffres permettant de récuperer le crochet de l'épreuve du fil métallique securisé par un cadenas à code
+
+**Materiel** :
+  - Un esp32 beetle-c6
+  - 6 LED rouges avec 6 résistances de 220 Ohms
+  - Un servo-moteur
+  - Une boite imprimée en 3D
+  - Une hélice avec un coté pour mettre un aimant et l'autre coté pour fixer au moteur
+  - Un adaptateur moteur/hélice imprimé en 3D
+
+**Photos** :
+
+<img src="data_readme/boite_helice.jpg" width="300">
+
+<img src="data_readme/adaptateur_moteur.jpg" width="100">
+<img src="data_readme/adaptateur_helice.jpg" width="109">
+
+### Fil métallique
+
+### Ecrans symboles
+
+### Vision
+
+### Coffre trésor
+
 
 ### *Thème : "Le Laboratoire du Futur : Réactiver Nova"*
 
@@ -103,59 +164,38 @@ On utilise un ESP32 comme serveur mqqt en passant par le réseau wifi de la sall
 Commandes possibles dans le topic `escape_game/challenges` :
 
  - start : démarrage du compteur à rebours
- - fail : retrait de 5 minutes sur le compteur
+ - fail_x_y : retrait de x minutes et y secondes sur le compteur
  - challenge_x : challenge validé et indices
  - challenge_10 : coffre ouvert -> arrêt compteur
 
-Lorsque l'utilisateur gagne votre épreuve, il faut m'envoyer "challenge_x" avec x le numéro de votre épreuve :
+Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x le numéro de l'épreuve dans le topic:
 
-    # Jeu de LEDS
-    "challenge_1"
+    # Jeu de LEDS --> "challenge_1"
+    # Débrancher les câbles colorés --> "challenge_2"
+    # Capteur de poids --> "challenge_3"
+    # Bras scara --> "challenge_4"
+    # Labyrinthe --> "challenge_5"
+    # Hélice --> "challenge_6"
+    # Fil rouge --> "challenge_7"
+    # Ecrans symboles --> "challenge_8"
+    # Vision par ordinateur --> "challenge_9"
+    # Coffre avec cervo --> "challenge_10"
 
-    # Débrancher les câbles colorés
-    "challenge_2"
-    "fail" pour retirer 5 minutes
-
-    # Capteur de poids
-    "challenge_3"
-
-    # Drone
-    "challenge_4"
-
-    # Labyrinth
-    "challenge_5"
-
-    # Hélice
-    "challenge_6"
-
-    # Fil rouge
-    "challenge_7"
-    "fail_fil_rouge" pour retirer 5 secondes
-
-    # Ecrans symboles
-    "challenge_8"
-
-    # Vision par ordinateur
-    "challenge_9"
-
-    # Coffre avec cervo
-    "challenge_10"
-
-
-Sur Arduino pour les personnes ayant des esp32 :
+Pour connecter les esp32 au serveur MQTT :
 
 ```cpp
 #include <WiFi.h>
-#include <PubSubClient.h>
+#include <PubSubClient.h>   // Librairie à télecharger
 
-// Informations WiFi
+// Informations WiFi salle robotique
 const char* ssid = "CPE@IDIoTsLab";
 const char* password = "Rob4student";
 
 // Broker MQTT
-const char* mqtt_server = "192.168.1.227";
+const char* mqtt_server = "192.168.1.227"; // IP de l'esp32 serveur
 const int mqtt_port = 1883; // Port du broker MQTT
 
+// Protection de la connexion par id et mdp
 const char* mqtt_username = "escape";
 const char* mqtt_password = "game";
 
@@ -164,6 +204,7 @@ WiFiClient espClient;
 PubSubClient client(espClient);
 
 void setup(){
+  // Ajouter
   setup_wifi();
   client.setServer(mqtt_server, 1883);
 }
@@ -230,3 +271,7 @@ void loop() {
 }
 
 ```
+
+
+### Solutions
+Voir comment résoudre chaque épreuve dans le fichier [solutions.txt]()

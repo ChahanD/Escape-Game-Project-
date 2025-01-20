@@ -88,7 +88,7 @@ while not task_completed:
         if not task_completed and time.time() - start_time > max_time:
             if not time_expired:
                 time_expired = True
-                client.publish(topic, "fail")
+                client.publish(topic, "fail_2:0")
 
             found_objects.clear()
             task_completed = False

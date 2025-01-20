@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+import re
 import time
 from PIL import Image, ImageTk  # Pour charger des images PNG
 import paho.mqtt.client as mqtt
@@ -94,13 +95,13 @@ def on_message(client, userdata, msg):
     if message == "start":
         start_timer()
 
-    if message == "fail":
-        subtract_time(5, 0)
+    if message.startswith("fail_"):
+        match = re.match(r"fail_(\w+):(\w+)", message)
+        if match:
+            x, y = match.groups()
+            subtract_time(int(x), int(y))
 
-    if message == "fail_fil_rouge":
-        subtract_time(0, 5)
-
-    if message.startswith("challenge_"):
+    if message.startswith("challenge_") and timer_running:
         update_challenge(message)
         if message == "challenge_1":
             # Charger l'image
@@ -118,13 +119,11 @@ def on_message(client, userdata, msg):
             clue_text = "Vous aurez besoin de 5 kg !"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
-        
         if message == "challenge_3":
             # Mettre à jour le label avec du texte
             clue_text = "Pepper voudrait qu'on lui touche la tête !"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
-        
         if message == "challenge_4":
             liste = ["Bear", "Zebra", "Elephant", "Chair", "Table", "Lamp", "Book", "Cup", "Plate", "Phone", "Backpack", "Charger",
                      "Chicken", "Ring", "Dog", "Cat", "Bird", "Bottle", "Clock", "Mirror", "Plant", "Jacket", "Shoes", "Hat", "Ball",
@@ -135,6 +134,10 @@ def on_message(client, userdata, msg):
             formatted_list = "\n".join(", ".join(liste[i:i + 5]) for i in range(0, len(liste), 5))
             clue_label_user.config(text=formatted_list, image="", font=("Helvetica", 40), fg="blue", bg="white")
         
+        if message == "challenge_6":
+            # Mettre à jour le label avec du texte
+            clue_text = "Voici un code qui vous sera utile : \n 149368"
+            clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
         
         if message == "challenge_10":  # Arrêter le timer si c'est l'épreuve 10
@@ -145,7 +148,7 @@ def on_message(client, userdata, msg):
 
 # Connexion au serveur
 connect_label = tk.Label(root, text="", font=("Helvetica", 15), background="white")
-connect_label.grid(row=0, column=0)
+connect_label.grid(row=5, column=0, columnspan=4, pady=30)
 
 # Bouton Start
 start_button_dev = tk.Button(root, text="Start", font=("Helvetica", 30), command=lambda: publish_message("start"))
@@ -206,19 +209,19 @@ label_retirer.grid(row=4, column=0, padx=5, pady=30)
 
 # Spinbox pour les minutes (1 à 59, incrément de 1)
 spin_minutes = tk.Spinbox(root, from_=1, to=59, increment=1, width=5, font=("Helvetica", 14))
-spin_minutes.grid(row=4, column=1, padx=5)
+spin_minutes.grid(row=4, column=1)
 
 # Texte "minutes"
 label_minutes = tk.Label(root, text="minutes", font=("Helvetica", 14), bg="white")
-label_minutes.grid(row=4, column=2, padx=5)
+label_minutes.grid(row=4, column=2)
 
 # Spinbox pour les secondes (0 à 55, incrément de 5)
 spin_seconds = tk.Spinbox(root, from_=0, to=55, increment=5, width=5, font=("Helvetica", 14))
-spin_seconds.grid(row=4, column=3, padx=5)
+spin_seconds.grid(row=4, column=3)
 
 # Texte "secondes"
 label_seconds = tk.Label(root, text="secondes", font=("Helvetica", 14), bg="white")
-label_seconds.grid(row=4, column=4, padx=5)
+label_seconds.grid(row=4, column=4)
 
 # Bouton pour appliquer la pénalité
 button_apply = tk.Button(root, text="Appliquer", font=("Helvetica", 14), command=apply_penalty)
@@ -249,7 +252,7 @@ def start_mqtt():
             client.connect(broker_address, broker_port)
             print("Connecté au serveur MQTT.")
             connect_label.config(text="Connecté au serveur MQTT.")
-            root.after(5000, connect_label.destroy)
+            root.after(2000, connect_label.destroy)
 
             client.subscribe(topic)
             client.loop_forever()  # Démarrer la boucle pour gérer les messages
