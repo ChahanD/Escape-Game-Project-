@@ -157,7 +157,7 @@
 
 **Photos** :
 
-<img src="data_readme/vision.jpg" width="300">
+<img src="data_readme/vision.gif" width="300">
 
 ------------------------------------
 
