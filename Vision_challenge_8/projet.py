@@ -66,11 +66,16 @@ def is_in_zone(x, y, w, h, zone):
     center_y = y + h // 2
     return x_min <= center_x <= x_max and y_min <= center_y <= y_max
 
+def on_publish(client, userdata, mid):
+    print(f"Message publié avec ID {mid}")
+
+client.on_publish = on_publish
 
 # boucle principale
 max_time = 120  # temps épreuve
 
 while True:
+    client.loop_start()
     task_completed = False
     start_time = time.time()
     time_expired = False
@@ -87,7 +92,7 @@ while True:
             # marquer comme expiré et publier le malus
             time_expired = True
             print("Temps expiré ! Publier malus...")
-            client.publish(topic, "fail_2:0")  # publier le malus une seule fois
+            client.publish(topic, "fail_2:0", qos=1)
 
         if time_expired:
             # Si le temps est expiré, relancer un nouveau cycle
