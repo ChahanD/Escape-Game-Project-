@@ -101,9 +101,17 @@ def on_message(client, userdata, msg):
             x, y = match.groups()
             subtract_time(int(x), int(y))
 
+    if message.startswith("Poids:"):
+        pattern = r"Poids: ([+-]?\d+\.\d+) g"
+        p = float(re.search(pattern, message).group(1))
+
+        # Mettre à jour le label avec du texte
+        clue_text = f"\nPoids actuel : {p}"
+        clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
+
     if message.startswith("challenge_") and timer_running:
         update_challenge(message)
-        if message == "challenge_1":
+        if message == "challenge_1": # LEDs
             # Charger l'image
             image_path = "Images/Indices/Aide_fils.png"
             image = Image.open(image_path)  # Charger l'image
@@ -114,12 +122,13 @@ def on_message(client, userdata, msg):
             clue_label_user.config(image=photo)
             clue_label_user.image = photo
         
-        if message == "challenge_2":
+        if message == "challenge_2": # Fils de couleur
             # Mettre à jour le label avec du texte
-            clue_text = "De combien de kg pourriez-vous avoir besoin ?"
+            clue_text = f"De combien de kg \n pourriez-vous avoir besoin ?"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
+            publish_message("go_challenge_poids")
 
-        if message == "challenge_3":
+        if message == "challenge_3": # Poids
             # Mettre à jour le label avec du texte
             clue_text = "Pepper voudrait qu'on lui touche la tête !"
 
@@ -131,15 +140,28 @@ def on_message(client, userdata, msg):
             # Format the list into a multi-line string (e.g., 5 items per line)
             formatted_list = "\n".join(", ".join(liste[i:i + 5]) for i in range(0, len(liste), 5))
             clue_label_user.config(text=formatted_list, image="", font=("Helvetica", 40), fg="blue", bg="white")
-        
-        if message == "challenge_6":
+
+        if message == "challenge_4": # Pepper
+            clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+
+        if message == "challenge_5": # Labyrinthe
             # Mettre à jour le label avec du texte
-            clue_text = "Voici un code qui vous sera utile : \n 63714"
+            clue_text = f"Ce code pourrait \nvous être utile:\n code"
+            clue_label_user_right.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
+        
+        if message == "challenge_6": # Hélice
+            publish_message("go_challenge_fil")
+
+            # Mettre à jour le label avec du texte
+            clue_text = "Le fil métallique est activé!"
             clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
-        
-        if message == "challenge_10":  # Arrêter le timer si c'est l'épreuve 10
+        if message == "challenge_7": # Fil métallique
+            clue_label_user.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+
+        if message == "challenge_10":  # Coffre
             stop_timer()
+
 #--------------------------------------------------------------------------------------------------
 
 # Affichages --------------------------------------------------------------------------------------
@@ -187,9 +209,13 @@ for i, challenge_id in enumerate(challenges):
     label_user.grid(row=1, column=i, padx=10, pady=10)
     challenge_labels_user[challenge_id] = label_user
 
-# Cadre pour les indices
+# Cadres pour les indices
 clue_label_user = tk.Label(user_window, background="white")
-clue_label_user.grid(row=2, column=0, columnspan=10)
+clue_label_user.grid(row=2, column=0, columnspan=6)
+clue_label_user_right = tk.Label(user_window, background="white")
+clue_label_user_right.grid(row=2, column=7, columnspan=4)
+
+
 
 # Boutons pour valider les challenges en cas de panne capteur sur une des épreuves
 for i, challenge_id in enumerate(challenges):
