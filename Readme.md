@@ -389,9 +389,9 @@ Trouvez la combinaison correcte d’objets pour atteindre précisément le poids
 ---
 
 ### *Épreuve 8 : "Fil métallique"*
-- *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
-- *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
-- *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
+- *Narration :* Le système de sécurité de Nova a été compromis. Un fil métallique fragile traverse un parcours semé d’embûches. Vous devez avancer sans le toucher, sous peine de déclencher une alarme. Restez concentrés et faites preuve de précision pour éviter le moindre contact.
+- *Mécanique :* Les joueurs doivent suivre le fil métallique sans le toucher.
+- *Résultat :* Une fois l’épreuve réussie, un écran s'allume.
 
 ---
 
