@@ -1,6 +1,8 @@
 # Escape Game
 
 ## Epreuves
+<img src="data_readme/epreuves.png" width="300">
+
 
 ### Jeu de LED
 
@@ -405,7 +407,7 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
 - Epreuve 4 : Heather
 - Epreuve 5 : Tom et Chahan
 - Epreuve 6 : Heather et Lauria
-- Epreuve 7 : Lauria
+- Epreuve 7 : Lauria et Heather 
 - Epreuve 8 : 
 - Epreuve 9 : 
 
