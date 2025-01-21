@@ -128,7 +128,7 @@ void loop() {
   // vérifie si tous les câbles sont branchés
   if (rougeOK && vertOK && bleuOK) {
     if (!allCablesConnected) {  // si les câbles viennent juste d'être connectés
-      afficherMessage("Poids :", "5 kg");
+      afficherMessage("Poids :", "32 g");
       publishMessage("challenge_2"); // publie le message de succès
       allCablesConnected = true;  // marque les câbles comme connectés
     }
