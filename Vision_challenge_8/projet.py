@@ -68,32 +68,32 @@ def is_in_zone(x, y, w, h, zone):
 
 
 # boucle principale
-task_completed = False
-start_time = time.time()
 max_time = 120  # temps épreuve
-time_expired = False
 
 while True:
-    ret, frame = camera.read()
-    if not ret:
-        print("Erreur : Impossible de capturer la vidéo.")
-        break
+    task_completed = False
+    start_time = time.time()
+    time_expired = False
 
-    # vérifier si la tâche est terminée ou si le temps est écoulé
-    elapsed_time = time.time() - start_time
-    if elapsed_time > max_time and not time_expired:
-        # marquer comme expiré et publier le malus
-        time_expired = True
-        print("Temps expiré ! Publier malus...")
-        client.publish(topic, "fail_2:0")  # publier le malus une seule fois
+    while True:
+        ret, frame = camera.read()
+        if not ret:
+            print("Erreur : Impossible de capturer la vidéo.")
+            break
 
-    if task_completed or time_expired:
-        # Si la tâche est terminée ou le temps expiré, arrêter
-        break
+        # vérifier si la tâche est terminée ou si le temps est écoulé
+        elapsed_time = time.time() - start_time
+        if elapsed_time > max_time and not time_expired:
+            # marquer comme expiré et publier le malus
+            time_expired = True
+            print("Temps expiré ! Publier malus...")
+            client.publish(topic, "fail_2:0")  # publier le malus une seule fois
 
-    # logiques de détection
-    if not time_expired:
-        # prétraitement YOLO
+        if time_expired:
+            # Si le temps est expiré, relancer un nouveau cycle
+            break
+
+        # logiques de détection
         height, width = frame.shape[:2]
         blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (608, 608), swapRB=True, crop=False)
         net.setInput(blob)
@@ -142,12 +142,16 @@ while True:
             print("Félicitations ! Tous les objets sont dans leurs zones respectives.")
             break
 
-    # affichage vidéo et chronomètre
-    timer_display = display_timer(start_time, max_time)
-    cv2.putText(frame, timer_display, (10, height - 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-    cv2.imshow("object detection", frame)
+        # affichage vidéo et chronomètre
+        timer_display = display_timer(start_time, max_time)
+        cv2.putText(frame, timer_display, (10, height - 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+        cv2.imshow("object detection", frame)
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    if task_completed:
+        print("Tâche terminée avec succès.")
         break
 
 camera.release()
