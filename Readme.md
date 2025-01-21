@@ -1,6 +1,8 @@
 # Escape Game
 
 ## Epreuves
+
+Ci-dessous vous trouverez l'enchaînement des épreuves :  
 <img src="data_readme/epreuves.png" width="300">
 
 
