@@ -22,7 +22,7 @@ PubSubClient client(espClient);
 
 // === Variables globales ===
 float calibration_factor = 200; 
-const float target_weight = 6.0; // poids cible
+const float target_weight = 32.0; // poids cible
 const float tolerance = 1.0; // tolérance ±1 g
 
 bool task_completed = false; // Indicateur de tâche terminée
