@@ -4,6 +4,8 @@
 #include <VL53L0X.h>
 #include <TFT_eSPI.h>
 #include <SPI.h>
+#include <PubSubClient.h>  
+
 
 // Inclure les fichiers des 20 logos
 #include "data/logo1.h"
@@ -27,6 +29,21 @@
 #include "data/logo19.h"
 #include "data/logo20.h"
 
+// Informations WiFi salle robotique
+const char* ssid = "CPE@IDIoTsLab";
+const char* password = "Rob4student";
+
+// Broker MQTT
+const char* mqtt_server = "192.168.1.227"; // IP de l'esp32 serveur
+const int mqtt_port = 1883; // Port du broker MQTT
+
+// Protection de la connexion par id et mdp
+const char* mqtt_username = "escape";
+const char* mqtt_password = "game";
+
+// Création des objets WiFi et MQTT
+WiFiClient espClient;
+PubSubClient client(espClient);
 
 
 TFT_eSPI tft = TFT_eSPI();
@@ -142,11 +159,13 @@ int but4 = 2;
 bool boolloop=true;
 bool debut=true;
 bool messagerecu=true;
+int nombcycles=0;
 
 typedef struct struct_message {
     int pos;
     int logo;
     int switchmain;
+    int cycles;
 } struct_message;
 
 struct_message incom;
@@ -167,9 +186,14 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   logonumb = incom.logo;
   boolloop=true;
   messagerecu=true;
+  nombcycles=incom.cycles;
+  if (nombcycles==5){victoire();publishMessage("challenge_9");switchmain = 2;}
 }
 
 void setup() {
+    // Ajouter
+  setup_wifi();
+  client.setServer(mqtt_server, 1883);
   pinMode(but1,INPUT);
   pinMode(but2,INPUT);
   pinMode(but3,INPUT);
@@ -208,7 +232,59 @@ void setup() {
   esp_now_register_recv_cb(esp_now_recv_cb_t(OnDataRecv));
 }
 
+void setup_wifi() {
+  delay(10);
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+void reconnect() {
+  // Loop until we're reconnected
+  while (!client.connected()) {
+    Serial.print("Attempting MQTT connection...");
+    // Attempt to connect
+     if (client.connect("ESP32Client", mqtt_username, mqtt_password)) { 
+      Serial.println("connected");
+    } else {
+      Serial.print("failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+      // Wait 5 seconds before retrying
+      delay(5000);
+    }
+  }
+}
+
+// Fonction de publication du message MQTT
+void publishMessage(String message) {
+ if (client.publish("escape_game/challenges", message.c_str())) {
+ Serial.println("Message envoyé avec succès");
+ } else {
+ Serial.println("Erreur d'envoi du message");
+
+ }
+}
+
+
 void loop() {
+  if (!client.connected()) {
+  reconnect();
+  }
+  client.loop();
+
   delay(1000);
   while(messagerecu==false){};
   messagerecu==false;
@@ -254,6 +330,7 @@ void answering(){
   send.logo=choicelogo;
   send.pos=choicepos;
   send.switchmain=2;
+  send.cycles=nombcycles;
   counter=0;
     // Send message via ESP-NOW
   esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *) &send, sizeof(send));
@@ -270,6 +347,8 @@ void answering(){
       delay(100);
       if(choicepos==1){
         send.switchmain=1;
+        nombcycles=nombcycles+1;
+        send.cycles=nombcycles;
         esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *) &send, sizeof(send));
         victoire();
         while (result != ESP_OK) {};
@@ -284,6 +363,8 @@ void answering(){
       delay(100);
       if(choicepos==2){
         send.switchmain=1;
+        nombcycles=nombcycles+1;
+        send.cycles=nombcycles;
         esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *) &send, sizeof(send));
         victoire();
         while (result != ESP_OK) {};
@@ -298,6 +379,8 @@ void answering(){
       delay(100);
       if(choicepos==3){
         send.switchmain=1;
+        nombcycles=nombcycles+1;
+        send.cycles=nombcycles;
         esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *) &send, sizeof(send));
         victoire();
       while (result != ESP_OK) {};
@@ -312,6 +395,8 @@ void answering(){
       delay(100);
       if(choicepos==4){
         send.switchmain=1;
+        nombcycles=nombcycles+1;
+        send.cycles=nombcycles;
         esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *) &send, sizeof(send));
         victoire();
         while (result != ESP_OK) {};
@@ -333,6 +418,7 @@ void answering(){
   }
 
   void victoire(){
+    while(true){
     tft.fillScreen(TFT_GREEN);
     delay(500);
     tft.fillScreen(TFT_BLACK);
@@ -343,9 +429,14 @@ void answering(){
     delay(500);
     tft.fillScreen(TFT_GREEN);
     delay(500);
+    if(nombcycles<5){
+      break;
+    }
+    }
   }
 
   void defaite(){
+    nombcycles=0;
     tft.fillScreen(TFT_RED);
     delay(500);
     tft.fillScreen(TFT_BLACK);

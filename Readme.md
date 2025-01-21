@@ -1,9 +1,10 @@
 # Escape Game
 
-## Epreuves
+## Épreuves
 
-Ci-dessous vous trouverez l'enchaînement des épreuves :  
-<img src="data_readme/epreuves.png" width="300">
+Ci-dessous vous trouverez l'enchaînement des épreuves : 
+
+<img src="data_readme/epreuves.png" width="600">
 
 
 ### Jeu de LED
@@ -38,6 +39,13 @@ Ci-dessous vous trouverez l'enchaînement des épreuves :
 
 <img src="data_readme/cables.jpg" width="300">
 
+
+**Algorigramme** :
+
+Voici l'algorigramme de l'épreuve des câbles de couleur :
+
+![Câbles de couleur](data_readme/algo_cables.png)
+
 ------------------------------------
 
 ### Capteur poids
@@ -48,6 +56,12 @@ Ci-dessous vous trouverez l'enchaînement des épreuves :
 **Materiel** :
 
 **Photos** :
+
+**Algorigramme** :
+
+Voici l'algorigramme de l'épreuve du capteur de poids :
+
+![Capteur poids](data_readme/algo_poids.png)
 
 ------------------------------------
 
@@ -172,6 +186,12 @@ Ci-dessous vous trouverez l'enchaînement des épreuves :
 
 <img src="data_readme/vision_epreuve.gif" width="300">
 
+**Algorigramme** :
+
+Voici l'algorigramme de l'épreuve de vision :
+
+![Vision](data_readme/algo_vision.png)
+
 ------------------------------------
 
 ### Coffre trésor
@@ -182,14 +202,21 @@ Ci-dessous vous trouverez l'enchaînement des épreuves :
 **Materiel** :
  - Un coffre imprimé en 3D
  - Un couvercle imprimé en 3D ouvrable grâĉe à un servomoteur
- - Un pavé numérique pour entrer le code
+ - Un pavé numérique (Clavier matricé Arduino C5235) pour entrer le code
  - Deux LED, une rouge lorsque le code est faux, une verte lorsqu'il est bon
+ - Un servomoteur SG90 pour la gestion de l'ouverture du coffre
  - Un esp32 beetle-C6
 
 **Photos** :
 
 <img src="data_readme/coffre_ferme.jpg" width="300">
 <img src="data_readme/coffre_ouvert.jpg" width="300">
+
+**Algorigramme** :
+
+Voici l'algorigramme de l'épreuve du coffre :
+
+![Coffre](data_readme/algo_coffre.png)
 
 ------------------------------------
 
@@ -376,7 +403,7 @@ Trouvez la combinaison correcte d’objets pour atteindre précisément le poids
 
 ### *Épreuve 6 : "Vision"*
 - *Narration :* Vous activez le système de vision de Nova. Elle vous met au défi de tester ses capacités en identifiant une série d’objets ou d’animaux à partir de fragments d’images.
-- *Mécanique :*Les joueurs doivent placer les bons animaux au bons endroits. 
+- *Mécanique :* Les joueurs doivent placer les bons animaux au bons endroits. 
 - *Résultat :* Une fois le système de vision validé un écran s'allume 
 
 --- 
@@ -389,9 +416,9 @@ Trouvez la combinaison correcte d’objets pour atteindre précisément le poids
 ---
 
 ### *Épreuve 8 : "Fil métallique"*
-- *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
-- *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
-- *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
+- *Narration :* Le système de sécurité de Nova a été compromis. Un fil métallique fragile traverse un parcours semé d’embûches. Vous devez avancer sans le toucher, sous peine de déclencher une alarme. Restez concentrés et faites preuve de précision pour éviter le moindre contact.
+- *Mécanique :* Les joueurs doivent suivre le fil métallique sans le toucher.
+- *Résultat :* Une fois l’épreuve réussie, un écran s'allume.
 
 ---
 
