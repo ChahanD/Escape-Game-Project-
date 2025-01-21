@@ -71,85 +71,84 @@ def is_in_zone(x, y, w, h, zone):
 task_completed = False
 start_time = time.time()
 max_time = 120  # temps épreuve
+time_expired = False
 
-while not task_completed:
-    # réinitialisation de l'état local
-    found_objects = set()
-    task_completed = False
-    time_expired = False
+while True:
+    ret, frame = camera.read()
+    if not ret:
+        print("Erreur : Impossible de capturer la vidéo.")
+        break
 
-    while True:
-        ret, frame = camera.read()
-        if not ret:
-            print("Erreur : Impossible de capturer la vidéo.")
+    # vérifier si la tâche est terminée ou si le temps est écoulé
+    elapsed_time = time.time() - start_time
+    if elapsed_time > max_time and not time_expired:
+        # marquer comme expiré et publier le malus
+        time_expired = True
+        print("Temps expiré ! Publier malus...")
+        client.publish(topic, "fail_2:0")  # publier le malus une seule fois
+
+    if task_completed or time_expired:
+        # Si la tâche est terminée ou le temps expiré, arrêter
+        break
+
+    # logiques de détection
+    if not time_expired:
+        # prétraitement YOLO
+        height, width = frame.shape[:2]
+        blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (608, 608), swapRB=True, crop=False)
+        net.setInput(blob)
+        layer_names = net.getUnconnectedOutLayersNames()
+        outputs = net.forward(layer_names)
+
+        class_ids, confidences, boxes = [], [], []
+        zone_objects = set()
+
+        for output in outputs:
+            for detection in output:
+                scores = detection[5:]
+                class_id = np.argmax(scores)
+                confidence = scores[class_id]
+
+                if confidence > CONFIDENCE_THRESHOLD:
+                    center_x = int(detection[0] * width)
+                    center_y = int(detection[1] * height)
+                    w = int(detection[2] * width)
+                    h = int(detection[3] * height)
+                    x = int(center_x - w / 2)
+                    y = int(center_y - h / 2)
+
+                    class_ids.append(class_id)
+                    confidences.append(float(confidence))
+                    boxes.append([x, y, w, h])
+
+        indices = cv2.dnn.NMSBoxes(boxes, confidences, CONFIDENCE_THRESHOLD, NMS_THRESHOLD)
+
+        if len(indices) > 0:
+            for i in indices.flatten():
+                x, y, w, h = boxes[i]
+                label = str(classes[class_ids[i]])
+                confidence = confidences[i]
+                color = (0, 255, 0) if label in objects_to_find else (255, 0, 0)
+                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
+                cv2.putText(frame, f"{label}: {confidence:.2f}", (x, y - 10),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+
+                if label in objects_to_find and is_in_zone(x, y, w, h, objects_to_find[label]):
+                    zone_objects.add(label)
+
+        if zone_objects == set(objects_to_find.keys()):
+            task_completed = True
+            client.publish(topic, "challenge_8")  # succès publié
+            print("Félicitations ! Tous les objets sont dans leurs zones respectives.")
             break
 
-        # vérifier si la tâche est terminée ou si le temps est écoulé
-        if not task_completed and time.time() - start_time > max_time:
-            if not time_expired:
-                time_expired = True
-                client.publish(topic, "fail_2:0")
+    # affichage vidéo et chronomètre
+    timer_display = display_timer(start_time, max_time)
+    cv2.putText(frame, timer_display, (10, height - 10), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+    cv2.imshow("object detection", frame)
 
-            found_objects.clear()
-            task_completed = False
-            time_expired = False
-            start_time = time.time()
-
-        if not task_completed and not time_expired:
-            # prétraitement de l'image pour YOLO
-            height, width = frame.shape[:2]
-            blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (608, 608), swapRB=True, crop=False)
-            net.setInput(blob)
-            layer_names = net.getUnconnectedOutLayersNames()
-            outputs = net.forward(layer_names)
-
-            class_ids, confidences, boxes = [], [], []
-            zone_objects = set()
-
-            for output in outputs:
-                for detection in output:
-                    scores = detection[5:]
-                    class_id = np.argmax(scores)
-                    confidence = scores[class_id]
-
-                    if confidence > CONFIDENCE_THRESHOLD:
-                        center_x = int(detection[0] * width)
-                        center_y = int(detection[1] * height)
-                        w = int(detection[2] * width)
-                        h = int(detection[3] * height)
-                        x = int(center_x - w / 2)
-                        y = int(center_y - h / 2)
-
-                        class_ids.append(class_id)
-                        confidences.append(float(confidence))
-                        boxes.append([x, y, w, h])
-
-            indices = cv2.dnn.NMSBoxes(boxes, confidences, CONFIDENCE_THRESHOLD, NMS_THRESHOLD)
-
-            if len(indices) > 0:
-                for i in indices.flatten():
-                    x, y, w, h = boxes[i]
-                    label = str(classes[class_ids[i]])
-                    confidence = confidences[i]
-                    color = (0, 255, 0) if label in objects_to_find else (255, 0, 0)
-                    cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
-                    cv2.putText(frame, f"{label}: {confidence:.2f}", (x, y - 10),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
-
-                    if label in objects_to_find and is_in_zone(x, y, w, h, objects_to_find[label]):
-                        zone_objects.add(label)
-
-            if zone_objects == set(objects_to_find.keys()):
-                task_completed = True
-                client.publish(topic, "challenge_8")  # succès publié
-                print("Félicitations ! Tous les objets sont dans leurs zones respectives.")
-                break
-
-        # affichage vidéo
-        cv2.imshow("object detection", frame)
-
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
 
 camera.release()
 cv2.destroyAllWindows()
