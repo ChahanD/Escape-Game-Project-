@@ -1,16 +1,37 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escape Game dans l'espace</title>
-    <link rel="stylesheet" href="start.css"> <!-- CSS spécifique pour la page de départ -->
+    <link rel="stylesheet" href="qcm.css">
+    <title>Boutons avec codes</title>
+    <style>
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; /* Espacement entre les boutons */
+            padding-top: 20px; /* Décale légèrement tout vers le bas */
+        }
+    </style>
 </head>
 <body>
-    <div class="container" id="startPage">
-        <h1>Bienvenue dans l'Escape Game !</h1>
-        <p class="intro-text">Dites Bonjour !</p>
-        <a href="QCM1.html" class="start-btn">Commencer</a>
+    <div class="button-container">
+        <button class="answer-btn">A1b2C3d4</button>
+        <button class="answer-btn">X9Y8Z7W6</button>
+        <button class="answer-btn">QwErTyUi</button>
+        <button class="answer-btn">PlMnOpQr</button>
+        <button class="answer-btn">GhIjKlMn</button>
+        <button class="answer-btn">AbCdEfGh</button>
+        <button class="answer-btn">ZxCvBnMq</button>
+        <button class="answer-btn">JkLmNoPq</button>
+        <button class="answer-btn">VwXyZaBc</button>
+        <button class="answer-btn" onclick="window.location.href='accueil.html'">UiMnXpQr</button>
+        <button class="answer-btn">F2GhT5Jk</button>
+        <button class="answer-btn">W9YxBnMv</button>
+        <button class="answer-btn">Q4ErTyPz</button>
+        <button class="answer-btn">Z3XpNmRt</button>
+        <button class="answer-btn">LkP7QrVz</button>
     </div>
 </body>
 </html>

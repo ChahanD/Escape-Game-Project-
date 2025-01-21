@@ -47,7 +47,7 @@ class EscapeGameMQTT(object):
 
         # Charger la page HTML sur la tablette
         try:
-            self.tablet.showWebview("http://198.18.0.1/apps/Escapegame_ludwig/index.html")
+            self.tablet.showWebview("http://198.18.0.1/apps/Escapefinale/index.html")
             print("Page HTML chargée sur la tablette.")
         except Exception as e:
             print("Erreur lors du chargement de la page HTML : {}".format(e))
@@ -91,7 +91,7 @@ class EscapeGameMQTT(object):
         print("Pepper a dit : " + value)
 
         # Si la phrase cible est détectée, envoyer un message au serveur MQTT
-        if value == "Le premier animal est couvert de rayure. Le deuxième animal hiberne tout l'hiver. Le troisième animal est le plus grand de la savane":
+        if value == "A gauche il domine les montagnes et les forêts prêt à protéger son territoire Au centre des plaines il guide les autres animaux et les protège A droite elle surveille les plaines et les montagnes toujours prête à fuir":
             print("Phrase cible détectée, envoi du message au serveur MQTT...")
             self.send_to_server("challenge_4")
 
