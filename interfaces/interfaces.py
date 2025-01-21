@@ -5,6 +5,7 @@ import time
 from PIL import Image, ImageTk  # Pour charger des images PNG
 import paho.mqtt.client as mqtt
 import threading
+from playsound import playsound
 
 # Main window
 root = tk.Tk()
@@ -76,6 +77,10 @@ def countdown():
 # Fonction pour démarrer le timer
 def start_timer():
     global timer_running
+    # playsound("univers/Bienvenue.mp3")
+    clue_label_user.config(text=f"Bonne chance !", fg="green", font=("Helvetica", 50))
+    time.sleep(3)
+    clue_label_user.config(text=f"")
     timer_running = True
 
 # Fonction pour arrêter le timer
@@ -117,6 +122,7 @@ def on_message(client, userdata, msg):
             image = Image.open(image_path)  # Charger l'image
             image = image.resize((500, 550))  # Redimensionner l'image
             photo = ImageTk.PhotoImage(image)  # Convertir pour tkinter
+
             
             # Mettre à jour le label existant avec l'image
             clue_label_user.config(image=photo)

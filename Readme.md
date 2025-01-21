@@ -57,6 +57,12 @@ Voici l'algorigramme de l'épreuve des câbles de couleur :
 
 **Photos** :
 
+**Algorigramme** :
+
+Voici l'algorigramme de l'épreuve du capteur de poids :
+
+![Capteur poids](data_readme/algo_poids.png)
+
 ------------------------------------
 
 ### Bras Scara
