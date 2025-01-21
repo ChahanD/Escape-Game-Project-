@@ -119,12 +119,21 @@
 
 ### Fil métallique
 
-**Entrée** :  Alimentation des câbles \
-**Sortie** : 
+**Entrée** :  Alimentation des câbles et code pour dévérouiller le cadena\
+**Sortie** : Allume 1 écran 
 
 **Materiel** :
+  - fil de fer
+  - 1 esp32 beetle-c6
+  - 1 résistance 470 ohm
+  - 1 transistor NPN (2222A)
+  - 1 beeper actif
+  - 1 cadena
 
 **Photos** :
+
+<img src="data_readme/fil_fer.jpg" width="300">
+
 
 ------------------------------------
 
@@ -172,7 +181,7 @@
  - Un pavé numérique pour entrer le code
  - Deux LED, une rouge lorsque le code est faux, une verte lorsqu'il est bon
  - Un esp32 beetle-C6
- 
+
 **Photos** :
 
 <img src="data_readme/coffre_ferme.jpg" width="300">
