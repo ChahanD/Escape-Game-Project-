@@ -331,63 +331,71 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
 
 ---
 
-### *Épreuve 1 : "Réinitialiser le système énergétique – Jeu de LED"*
-- *Narration :* Le laboratoire est plongé dans l’obscurité. La première étape consiste à rétablir l’alimentation pour débloquer l’accès aux systèmes de Nova.
+### *Épreuve 1 : "Jeu de LED"*
+- *Narration :* Bienvenue dans la salle de démarrage. Nova tente de redémarrer une partie de ses systèmes. Les circuits lumineux de test doivent être calibrés.
+Reproduisez les séquences lumineuses pour stabiliser l’énergie du module. Attention : chaque erreur risque de provoquer une surcharge des circuits.
 - *Mécanique :*
-  - Un tableau avec des LEDs que les joueurs doivent allumer dans une séquence précise, basée sur des indices affichés sur une feuille ou un panneau.
-- *Résultat :* Lorsque la bonne séquence est activée, les lumières principales s’allument, signalant que l’énergie est restaurée.
+  - Les LEDs s'allument dans un ordre précis les joueurs doivent répéter la séquence en appuyant sur des boutons.
+- *Résultat :* Lorsque la bonne séquence est activée, les indices pour l'épreuve suivante s'affiche sur l'écran des joueurs.
 
 ---
 
-### *Épreuve 2 : "Réparer les circuits – Débrancher les câbles colorés"*
-- *Narration :* Des circuits corrompus provoquent des surcharges. Les joueurs doivent localiser et débrancher les câbles défectueux pour stabiliser le laboratoire.
+### *Épreuve 2 : "Câbles colorés"*
+- *Narration :* Les flux d’énergie sont stabilisés, mais les connexions entre les modules sont endommagées. Les câbles ont été rebranchés dans le désordre.
+Identifiez quels câbles connecter et à quel emplacement pour rétablir le courant. Suivez les indices. 
 - *Mécanique :*
-  - Plusieurs câbles de couleurs différentes sont connectés à un panneau. Les joueurs doivent suivre un schéma pour débrancher les bons câbles dans le bon ordre.
-- *Résultat :* Une lumière ou un son indique que les circuits sont stabilisés, ouvrant l’accès à l’épreuve suivante.
+  - Plusieurs câbles de couleurs différentes sont connectés à un panneau. Les joueurs doivent suivre des indices pour brancher les bons câbles au bon endroit.
+- *Résultat :* Le poids à atteindre à l'épreuve suivante s'affiche.
 
 ---
 
-### *Épreuve 3 : "Calibration des capteurs – Capteur de poids"*
-- *Narration :* Le système de sécurité du laboratoire nécessite un calibrage des capteurs. Les joueurs doivent équilibrer des poids sur une balance pour obtenir une mesure précise.
+### *Épreuve 3 : "Capteur de poids"*
+- *Narration :* Le module énergétique suivant est instable et doit être recalibré. Pour cela, Nova nécessite un équilibre parfait des poids sur son capteur.
+Trouvez la combinaison correcte d’objets pour atteindre précisément le poids cible. Attention : chaque erreur prolongera le processus de calibration. 
 - *Mécanique :*
   - Les joueurs disposent de plusieurs objets de poids différents et doivent atteindre un poids cible affiché sur un écran.
-- *Résultat :* Une fois le poids exact atteint, une lumière verte s’allume et débloque l’accès à Nova.
+- *Résultat :* Une fois le poids exact atteint, les indices pour l'épreuve suivante s'affiche sur l'écran des joueurs.
 
 ---
 
-### *Épreuve 4 : "Interagir avec Nova – Parler/Toucher Pepper"*
+### *Épreuve 4 : "Labyrinthe"*
+- *Narration :* Une pièce essentielle au redémarrage de Nova est tombée dans un labyrinthe complexe. Vous devez la récupérer au plus vite.
+- *Mécanique :*
+  - Les joueurs résolve le labyrinthe.
+- *Résultat :* Une fois l’objet récupéré, il peut être utilisé dans l’épreuve suivante et la liste de mots leur permet de répondre aux questions de pepper. 
+
+---
+
+### *Épreuve 5 : "Pepper"*
 - *Narration :* Nova, sous la forme d’un robot Pepper, teste vos intentions. Pour gagner sa confiance, vous devez répondre à ses énigmes et suivre ses instructions.
 - *Mécanique :*
-  - Pepper pose des questions (via API OpenAI) ou demande des interactions simples (toucher sa tête, sa main, etc.).
+  - Pepper pose des questions.
 - *Résultat :* Une fois les bonnes réponses données, Pepper délivre un indice pour la prochaine étape.
 
 ---
 
-### *Épreuve 5 : "Surveillance par drone – QR Code"*
-- *Narration :* Nova a caché des données critiques dans une zone surveillée par un drone. Vous devez guider le drone pour scanner un QR Code et récupérer les informations.
-- *Mécanique :*
-  - Les joueurs contrôlent un drone pour explorer une zone et scanner un QR Code visible uniquement depuis une position précise.
-- *Résultat :* Le QR Code révèle un code ou un indice pour l’épreuve suivante.
+### *Épreuve 6 : "Vision"*
+- *Narration :* Vous activez le système de vision de Nova. Elle vous met au défi de tester ses capacités en identifiant une série d’objets ou d’animaux à partir de fragments d’images.
+- *Mécanique :*Les joueurs doivent placer les bons animaux au bons endroits. 
+- *Résultat :* Une fois le système de vision validé un écran s'allume 
 
----
+--- 
 
-### *Épreuve 6 : "Labyrinthe mécanique – Récupérer l’objet clé"*
-- *Narration :* Une pièce essentielle au redémarrage de Nova est tombée dans un labyrinthe complexe. Vous devez la récupérer en suivant les instructions logiques fournies par Pepper.
-- *Mécanique :*
-  - Les joueurs utilisent une tablette ou Pepper pour contrôler un robot qui doit naviguer dans un labyrinthe et attraper un objet.
-- *Résultat :* Une fois l’objet récupéré, il peut être utilisé dans l’épreuve suivante.
-
----
-
-### *Épreuve 7 : "Refroidir le laboratoire – Hélice et LED (Souffle)"*
+### *Épreuve 7 : "Hélice"*
 - *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
-- *Mécanique :*
-  - Les joueurs soufflent dans une hélice équipée d’un capteur de flux d’air. Les LEDs indiquent la progression.
+- *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
 - *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
 
 ---
 
-### *Épreuve 8 : "Synchronisation des écrans – STM32 Display"*
+### *Épreuve 8 : "Fil métallique"*
+- *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
+- *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
+- *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
+
+---
+
+### *Épreuve 9 : "Ecran symbole"*
 - *Narration :* Pour accéder au système central de Nova, vous devez synchroniser deux écrans. Une personne doit lire les bons symboles et l’autre les sélectionner correctement.
 - *Mécanique :*
   - Deux écrans STM32 affichent des symboles différents. Les joueurs doivent communiquer pour appuyer sur les bons symboles dans le bon ordre.
@@ -395,23 +403,12 @@ Votre mission est de progresser dans le laboratoire pour récupérer les modules
 
 ---
 
-### *Épreuve 9 : "Réactiver Nova – Coffre à combinaison (servo)"*
-- *Narration :* La clé pour réactiver Nova est enfermée dans un coffre verrouillé. C’est la dernière étape !
+### *Épreuve 10 : "Coffre"*
+- *Narration :* Toutes les données nécessaires ont été récupérées. Entrez le code pour ouvrir le coffre et accéder au module central de Nova.
+Attention : Ne vous trompez pas !
 - *Mécanique :*
   - Le coffre est équipé d’un servo motorisé et s’ouvre uniquement lorsque les joueurs trouvent la bonne combinaison. Les indices pour le code ont été disséminés dans les épreuves précédentes.
 - *Résultat :* Une fois le coffre ouvert, les joueurs recoivent des bonbons.
-
-### Répartition : 
-
-- Epreuve 1 : Chahan et Tom
-- Epreuve 2 : Alice et Julie
-- Epreuve 3 : Alice et Julie
-- Epreuve 4 : Heather
-- Epreuve 5 : Tom et Chahan
-- Epreuve 6 : Heather et Lauria
-- Epreuve 7 : Lauria et Heather 
-- Epreuve 8 : 
-- Epreuve 9 : 
 
 
 ### Solutions
