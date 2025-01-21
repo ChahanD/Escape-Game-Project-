@@ -172,10 +172,11 @@
  - Un pavé numérique pour entrer le code
  - Deux LED, une rouge lorsque le code est faux, une verte lorsqu'il est bon
  - Un esp32 beetle-C6
-
+ 
 **Photos** :
 
-<img src="data_readme/coffre.jpg" width="300">
+<img src="data_readme/coffre_ferme.jpg" width="300">
+<img src="data_readme/coffre_ouvert.jpg" width="300">
 
 ------------------------------------
 
