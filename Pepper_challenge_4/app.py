@@ -3,22 +3,27 @@
 
 import qi
 import sys
+import time
 import argparse
+sys.path.append('/home/nao/.local/lib/python2.7/site-packages/paho_mqtt-1.6.1-py2.7.egg')
+import paho.mqtt.client as mqtt  # Import du client MQTT
 
-class EscapeGame(object):
+
+class EscapeGameMQTT(object):
     """
-    Classe de base pour interagir avec Pepper via HTML et un fichier .top.
+    Classe pour gérer l'affichage HTML sur la tablette de Pepper,
+    écouter les phrases dites, et envoyer un message au serveur MQTT si nécessaire.
     """
 
     def __init__(self, app):
         """
-        Initialisation des services et configuration du dialogue.
+        Initialisation des services nécessaires.
         """
-        super(EscapeGame, self).__init__()
+        super(EscapeGameMQTT, self).__init__()
         app.start()
         session = app.session
 
-        # Initialiser les services
+        # Initialisation des services
         try:
             self.memory = session.service("ALMemory")
             print("Connexion à ALMemory réussie.")
@@ -40,10 +45,10 @@ class EscapeGame(object):
             print("Erreur de connexion à ALDialog : {}".format(e))
             sys.exit(1)
 
-        # Charger l'application sur la tablette
+        # Charger la page HTML sur la tablette
         try:
             self.tablet.showWebview("http://198.18.0.1/apps/Escapegame_ludwig/index.html")
-            print("Page index.html chargée sur la tablette.")
+            print("Page HTML chargée sur la tablette.")
         except Exception as e:
             print("Erreur lors du chargement de la page HTML : {}".format(e))
 
@@ -51,23 +56,65 @@ class EscapeGame(object):
         try:
             self.dialog.setLanguage("French")
 
-            # Vérifier et décharger les topics déjà chargés
+            # Décharger les topics existants
             loaded_topics = self.dialog.getLoadedTopics("French")
             for topic in loaded_topics:
-                print("Désactivation et déchargement du topic existant :", topic)
                 self.dialog.deactivateTopic(topic)
                 self.dialog.unloadTopic(topic)
 
-            # Charger et activer le nouveau topic
-            self.topic = self.dialog.loadTopic("/home/nao/.local/share/PackageManager/apps/Escapegame_ludwig/topfiles/ExampleDialog_frf.top")
+            # Charger le topic
+            self.topic = self.dialog.loadTopic("/home/nao/.local/share/PackageManager/apps/Escapefinale/topfiles/ExampleDialog_frf.top")
             self.dialog.activateTopic(self.topic)
 
             # Souscrire au dialogue
-            self.dialog.subscribe("EscapeGameDialog")
+            self.dialog.subscribe("EscapeGameMQTT")
             print("Topic activé et souscription au dialogue effectuée.")
         except Exception as e:
             print("Erreur lors de la configuration du dialogue : {}".format(e))
 
+        # Souscription à l'événement Dialog/Answered
+        self.subscriber = self.memory.subscriber("Dialog/Answered")
+        self.subscriber.signal.connect(self.on_event_answered)
+
+        # Configuration MQTT
+        self.broker_address = "192.168.1.227"  # Adresse du broker MQTT
+        self.broker_port = 1883
+        self.username = "escape"
+        self.password = "game"
+        self.topic = "escape_game/challenges"
+
+    def on_event_answered(self, value):
+        """
+        Callback déclenché lorsque Pepper dit une phrase.
+        :param value: La phrase dite par Pepper.
+        """
+        print("Pepper a dit : " + value)
+
+        # Si la phrase cible est détectée, envoyer un message au serveur MQTT
+        if value == "Le premier animal est couvert de rayure. Le deuxième animal hiberne tout l'hiver. Le troisième animal est le plus grand de la savane":
+            print("Phrase cible détectée, envoi du message au serveur MQTT...")
+            self.send_to_server("challenge_4")
+
+    def send_to_server(self, message):
+        """
+        Envoie un message au serveur MQTT.
+        :param message: Le message à envoyer.
+        """
+        try:
+            # Initialiser un client MQTT pour chaque envoi
+            mqtt_client = mqtt.Client()
+            mqtt_client.username_pw_set(self.username, self.password)
+            mqtt_client.connect(self.broker_address, self.broker_port)
+
+            # Publier le message
+            mqtt_client.publish(self.topic, message)
+            mqtt_client.loop()  # Assure l'envoi immédiat
+            print("Message envoyé : {}".format(message))
+
+            # Déconnecter le client après l'envoi
+            mqtt_client.disconnect()
+        except Exception as e:
+            print("Erreur lors de l'envoi du message : {}".format(e))
 
     def cleanup(self):
         """
@@ -75,7 +122,7 @@ class EscapeGame(object):
         """
         print("Arrêt de l'application Escape Game.")
         try:
-            self.dialog.unsubscribe("EscapeGameDialog")
+            self.dialog.unsubscribe("EscapeGameMQTT")
             self.dialog.deactivateTopic(self.topic)
             self.dialog.unloadTopic(self.topic)
         except Exception as e:
@@ -88,26 +135,32 @@ class EscapeGame(object):
 
         sys.exit(0)
 
+    def run(self):
+        """
+        Boucle principale pour maintenir le script actif.
+        """
+        print("Application Escape Game démarrée. Appuyez sur CTRL+C pour quitter.")
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            self.cleanup()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--ip", type=str, default="127.0.0.1",
-                        help="Adresse IP du robot. Utilisez '127.0.0.1' en local.")
+                        help="Adresse IP du robot. Utilisez '127.0.0.1' pour une exécution locale.")
     parser.add_argument("--port", type=int, default=9559,
                         help="Port Naoqi.")
 
     args = parser.parse_args()
     try:
-        connection_url = "tcp://{}:{}".format(args.ip, args.port)
-        app = qi.Application(["EscapeGame", "--qi-url=" + connection_url])
+        connection_url = "tcp://" + args.ip + ":" + str(args.port)
+        app = qi.Application(["EscapeGameMQTT", "--qi-url=" + connection_url])
     except RuntimeError:
         print("Impossible de se connecter à Naoqi à l'adresse {} sur le port {}.".format(args.ip, args.port))
         sys.exit(1)
 
-    # Lancer l'application EscapeGame
-    game = EscapeGame(app)
-    try:
-        print("Application Escape Game démarrée. Appuyez sur CTRL+C pour quitter.")
-        app.run()
-    except KeyboardInterrupt:
-        game.cleanup()
+    game = EscapeGameMQTT(app)
+    game.run()
