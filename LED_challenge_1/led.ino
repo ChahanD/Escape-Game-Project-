@@ -18,12 +18,16 @@ int numbcycle=1;
 const char* ssid = "CPE@IDIoTsLab"; // Nom de votre réseau Wi-Fi
 const char* password = "Rob4student"; // Mot de passe Wi-Fi
 
-// Broker MQTT (ici avec un broker local, mais vous pouvez utiliser des brokers publics comme test.mosquitto.org)
-const char* mqtt_server = "192.168.1.120"; // Exemple : "test.mosquitto.org"
-const int mqtt_port = 1883; // Port du broker MQTT (par défaut 1883)
+// Broker MQTT
+const char* mqtt_server = "192.168.1.227";
+const int mqtt_port = 1883; // Port du broker MQTT
+
+const char* mqtt_username = "escape";
+const char* mqtt_password = "game";
 
 WiFiClient espClient; // Client Wi-Fi
 PubSubClient client(espClient); // Client MQTT
+
 
 void setup() {
   randomSeed(analogRead(0));
@@ -39,29 +43,45 @@ void setup() {
   pinMode(but2,INPUT);
   pinMode(but3,INPUT);
   pinMode(but4,INPUT);
+
   setup_wifi(); // Connexion au Wi-Fi
   client.setServer(mqtt_server, mqtt_port); // Configuration du serveur MQTT
 }
-// Fonction de connexion Wi-Fi
+
 void setup_wifi() {
- delay(10);
- // Connexion au réseau Wi-Fi
- WiFi.begin(ssid, password);
- 
- while (WiFi.status() != WL_CONNECTED) {
- delay(1000);
- }
+  delay(10);
+  Serial.println();
+  Serial.print("Connecting to ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
 }
 
-// Fonction de connexion au broker MQTT
 void reconnect() {
- // Boucle jusqu'à ce que l'ESP32 soit connecté au broker MQTT
- while (!client.connected()) {
- if (client.connect("ESP32Client")) {
- } else {
- delay(5000);
- }
- }
+  // Loop until we're reconnected
+  while (!client.connected()) {
+    Serial.print("Attempting MQTT connection...");
+    // Attempt to connect
+     if (client.connect("ESP32Client", mqtt_username, mqtt_password)) { 
+      Serial.println("connected");
+    } else {
+      Serial.print("failed, rc=");
+      Serial.print(client.state());
+      Serial.println(" try again in 5 seconds");
+      // Wait 5 seconds before retrying
+      delay(5000);
+    }
+  }
 }
 
 // Fonction de publication du message MQTT
@@ -207,7 +227,6 @@ bool verif(){
 
 void victoire() {
   bool fini=true;
-  publishMessage("challenge_1");
   while(fini){
     for (int i=0; i<=3;i++){
       digitalWrite(led1,HIGH);
@@ -253,6 +272,7 @@ void victoire() {
       if(numbcycle!=4){
         fini=false;
       }
+      else{publishMessage("challenge_1");}
     }
   }
 }
