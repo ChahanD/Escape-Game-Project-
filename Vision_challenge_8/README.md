@@ -132,13 +132,21 @@ if zone_objects == set(objects_to_find.keys()):
 
 2. **Installer les dépendances** :
    ```bash
-   pip install -r requirements.txt
+   pip install opencv-python numpy paho-mqtt
    ```
 
 3. **Exécuter le script** :
    ```bash
    python3 projet.py
    ```
+
+Il faut bien faire attention à mettre le bon indice de caméra dans le code pour que le programme fonctionne correctement:
+
+```python
+cap = cv2.VideoCapture(0)
+```
+
+Selon la caméra que vous utilisez, il faudra peut-être changer le 0 par un autre chiffre.
 
 ## **Améliorations Possibles**
 1. Ajouter des messages en temps réel pour guider les participants si un objet est mal placé.
