@@ -115,9 +115,3 @@ Cette application est une interface utilisateur pour un jeu d'évasion (escape g
 | `go_challenge_fil`   | Envoie une commande pour activer le défi lié au fil métallique.|
 
 ---
-
-## Prochaines étapes
-
-1. Tester l'intégration avec les modules ESP32.
-
---- 
