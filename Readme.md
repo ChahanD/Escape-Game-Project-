@@ -143,15 +143,17 @@ Voici l'algorigramme de l'épreuve du capteur de poids :
 ### Pepper
 
 **Entrée** : La liste des mots récupérée grâce au labyrinthe \
-**Sortie** : Une partie de la liste des animaux/objets de coco.names pour l'épreuve de vision
+**Sortie** : Des énigmes pour trouver quels animaux et où les placer pour l'épreuve vision.
 
 **Materiel** :
  - Un robot Pepper
- - Un ordinateur connecté en ethernet au robot
+ - Un ordinateur connecté en wifi au robot
 
 **Photos** :
 
 <img src="data_readme/pepper.jpg" width="250">
+
+Vous trouverez le README de l'épreuve de Pepper [ici](Pepper_challenge_4/README.md).
 
 ------------------------------------
 
