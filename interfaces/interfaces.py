@@ -76,7 +76,7 @@ def countdown():
 # Fonction pour démarrer le timer
 def start_timer():
     global timer_running
-    playsound("univers/Bienvenue.mp3")
+    # playsound("univers/Bienvenue.mp3")
     clue_label_user.config(text=f"Bonne chance !", fg="green", font=("Helvetica", 50))
     time.sleep(3)
     clue_label_user.config(text=f"")
@@ -163,12 +163,12 @@ def on_message(client, userdata, msg):
 
 
         if message == "challenge_7": # Fil métallique
-            clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+            clue_label_user_right.config(text="Ecran boîtier gris actif", image="", font=("Helvetica", 50), fg="blue", bg="white")
             publish_message("go_ecran_2")
 
 
         if message == "challenge_8": # Vision
-            clue_label_user.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+            clue_label_user.config(text="Ecran boîtier bleu actif", image="", font=("Helvetica", 50), fg="blue", bg="white")
             publish_message("go_ecran_1")
 
 
