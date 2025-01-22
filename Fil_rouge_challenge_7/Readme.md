@@ -41,7 +41,7 @@ Exemple de messages envoyés :
 
 ## **Fonctionnement du Code**
 
-<img src="algo_fil.jpg" width="300">
+<img src="algo_fil.png" width="300">
 
 ## **Schéma de Connexion :**
 
