@@ -56,22 +56,30 @@ Cette application est une interface utilisateur pour un jeu d'évasion (escape g
 ---
 
 ## Installation et configuration
+1. **Seconnecter au wifi de la salle de robotique de CPE Lyon** :
 
-1. **Clonez le dépôt** : 
+Si cette étape vous est impossible, vous aurez besoin de recoder toutes les épreuves afin de mettre votre wifi et mot de passe.
+
+2. **Clonez le dépôt** : 
    ```bash
    git clone https://gitlab.com/cpelyon/rob/5eti-2024-2025/projet/Sujet_1_EscapeGame/S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig
    cd S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig/interfaces
    ```
 
-2. **Installez les dépendances** : 
+3. **Installez les dépendances** : 
    ```bash
    pip install paho-mqtt pillow playsound tkinter
    ```
 
-3. **Lancez le programme** :
+4. **Lancez le programme** :
    ```bash
    python interfaces.py
    ```
+
+5. **Placez les interfaces** :
+
+ - L'interface user doit être visible aux yeux des joueurs
+ - L'interface dev ne sert qu'au developpeur donc cachez-le
 
 ---
 
