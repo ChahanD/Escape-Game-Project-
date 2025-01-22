@@ -70,12 +70,15 @@ Si cette étape vous est impossible, vous aurez besoin de recoder toutes les ép
    ```bash
    python3 -m venv venv
    source venv/bin/activate
-   pip install paho-mqtt pillow playsound tkinter
+   pip install paho-mqtt 
+   pip install pillow
+   pip install playsound
+   pip install tkinter
    ```
 
 4. **Lancez le programme** :
    ```bash
-   python interfaces.py
+   python3 interfaces.py
    ```
 
 5. **Placez les interfaces** :
