@@ -56,7 +56,7 @@ Cette application est une interface utilisateur pour un jeu d'évasion (escape g
 ---
 
 ## Installation et configuration
-1. **Seconnecter au wifi de la salle de robotique de CPE Lyon** :
+1. **Se connecter au wifi de la salle de robotique de CPE Lyon** :
 
 Si cette étape vous est impossible, vous aurez besoin de recoder toutes les épreuves afin de mettre votre wifi et mot de passe.
 

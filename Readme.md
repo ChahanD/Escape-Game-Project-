@@ -291,6 +291,18 @@ Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x l
     # Vision par ordinateur --> "challenge_9"
     # Coffre avec cervo --> "challenge_10"
 
+**Débogage** : 
+
+Pour voir ce qui est reçu par le serveur dans un terminal Linux :
+```bash
+mosquitto_sub -h 192.168.1.227 -p 1883 -t escape_game/challenges -u "escape" -P "game"
+```
+
+Pour envoyer un message dans le topic par un terminal Linux :
+```bash
+mosquitto_pub -h 192.168.1.227 -p 1883 -t escape_game/challenges -m "message" -u "escape" -P "game"
+```
+
 ### Interfaces joueur et developpeur
 
 [Voir le readme correspondant](interfaces/README.md)
