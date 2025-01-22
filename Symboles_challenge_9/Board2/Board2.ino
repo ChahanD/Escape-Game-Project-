@@ -45,6 +45,7 @@ const char* mqtt_password = "game";
 WiFiClient espClient;
 PubSubClient client(espClient);
 
+bool gameStarted = false;
 
 TFT_eSPI tft = TFT_eSPI();
 
@@ -152,10 +153,10 @@ int positionnumb;
 int logonumb;
 int switchmain=1;
 int counter=0;
-int but1 = 21;
-int but2 = 22;
-int but3 = 17;
-int but4 = 2;
+int but1 = 2;
+int but2 = 17;
+int but3 = 22;
+int but4 = 21;
 bool boolloop=true;
 bool debut=true;
 bool messagerecu=true;
@@ -194,6 +195,8 @@ void setup() {
     // Ajouter
   setup_wifi();
   client.setServer(mqtt_server, 1883);
+  client.setCallback(mqttCallback); // Set the callback function for incoming messages
+
   pinMode(but1,INPUT);
   pinMode(but2,INPUT);
   pinMode(but3,INPUT);
@@ -232,6 +235,7 @@ void setup() {
   esp_now_register_recv_cb(esp_now_recv_cb_t(OnDataRecv));
 }
 
+// Fonction de connexion Wi-Fi
 void setup_wifi() {
   delay(10);
   Serial.println();
@@ -245,38 +249,50 @@ void setup_wifi() {
     Serial.print(".");
   }
 
-  Serial.println("");
-  Serial.println("WiFi connected");
-  Serial.println("IP address: ");
+  Serial.println("\nWiFi connected");
+  Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
 }
 
+// Callback MQTT pour traiter les messages reçus
+void mqttCallback(char* topic, byte* payload, unsigned int length) {
+  String message = "";
+  for (int i = 0; i < length; i++) {
+    message += (char)payload[i];
+  }
+  
+  // Check if the message is "go_challenge_fil"
+  if (String(topic) == "escape_game/challenges" && message == "go_ecran_1") {
+    gameStarted = true; // Start the game when "go_challenge_fil" is received
+    Serial.println("Game started: go_ecran_1 received");
+  }
+}
+
 void reconnect() {
-  // Loop until we're reconnected
+  // Reconnexion MQTT
   while (!client.connected()) {
     Serial.print("Attempting MQTT connection...");
-    // Attempt to connect
-     if (client.connect("ESP32Client", mqtt_username, mqtt_password)) { 
+    if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {
       Serial.println("connected");
+      // Subscribe to the topic after connecting
+      client.subscribe("escape_game/challenges");
     } else {
       Serial.print("failed, rc=");
       Serial.print(client.state());
       Serial.println(" try again in 5 seconds");
-      // Wait 5 seconds before retrying
       delay(5000);
     }
   }
 }
 
-// Fonction de publication du message MQTT
 void publishMessage(String message) {
- if (client.publish("escape_game/challenges", message.c_str())) {
- Serial.println("Message envoyé avec succès");
- } else {
- Serial.println("Erreur d'envoi du message");
-
- }
+  if (client.publish("escape_game/challenges", message.c_str())) {
+    Serial.println("Message envoyé avec succès");
+  } else {
+    Serial.println("Erreur d'envoi du message");
+  }
 }
+
 
 
 void loop() {
@@ -285,6 +301,7 @@ void loop() {
   }
   client.loop();
 
+  if (gameStarted) {
   delay(1000);
   while(messagerecu==false){};
   messagerecu==false;
@@ -299,6 +316,7 @@ void loop() {
     boolloop=false;
     }
   }
+}
 }
 
 
