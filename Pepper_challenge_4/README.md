@@ -97,13 +97,14 @@ Pepper :
 
 1. **Connexion au Pepper**
     - Il y a deux moyens de se connecter au robot: 
-        - Si le robot est connecté en ethernet : `ssh nao@pepper4.local`
-        - Si le robot est connecté au wifi : Il faut etre connecté sur le même réseau que le pepper, (et de préférence sur le même réseau que le serveur pour que pepper puisse communiquer avec lui), ensuite il faut se connecter avec son adresse IP (Pour connaître son adresse IP : appuyer deux fois sur le bouton sur son torse). Dans notre cas avec pepper4 la commande est : `ssh nao@192.168.1.238`.
+        - Si le robot est connecté en ethernet : `ssh nao@pepper4.local` puis le mot de passe est `astro4student`.
+        - Si le robot est connecté au wifi : Il faut etre connecté sur le même réseau que le pepper, (et de préférence sur le même réseau que le serveur pour que pepper puisse communiquer avec lui), ensuite il faut se connecter avec son adresse IP (Pour connaître son adresse IP : appuyer deux fois sur le bouton sur son torse). Dans notre cas avec pepper4 la commande est : `ssh nao@192.168.1.238`, puis le mot de passe est `astro4student`.
 
 2. **Aller dans le bon rertoire et lancer le programme**
    - Pour naviguer jusqu'au bon dossier on tape la commande : `cd .local/share/PackageManager/apps/Escapefinale`
    - Ensuite on execute le programme : `python app.py`
    - Attention à bien être connecté au même réseau que le serveur sinon l'étape de pepper ne sera pas valider sur le serveur.
+   - Si le dossier Escapefinale n'existe plus, vous pouvez copier-coller le dossier `Pepper_challenge_4` dans : `.local/share/PackageManager/apps`et ensuite lancer : `python app.py`.
 
 
 3. **Tester les interactions :**
