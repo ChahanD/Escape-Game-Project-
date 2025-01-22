@@ -76,7 +76,7 @@ def countdown():
 # Fonction pour démarrer le timer
 def start_timer():
     global timer_running
-    # playsound("univers/Bienvenue.mp3")
+    playsound("univers/Bienvenue.mp3")
     clue_label_user.config(text=f"Bonne chance !", fg="green", font=("Helvetica", 50))
     time.sleep(3)
     clue_label_user.config(text=f"")
