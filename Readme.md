@@ -283,105 +283,17 @@ Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x l
     # Jeu de LEDS --> "challenge_1"
     # Débrancher les câbles colorés --> "challenge_2"
     # Capteur de poids --> "challenge_3"
-    # Bras scara --> "challenge_4"
+    # Pepper --> "challenge_4"
     # Labyrinthe --> "challenge_5"
     # Hélice --> "challenge_6"
     # Fil métallique --> "challenge_7"
     # Ecrans symboles --> "challenge_8"
     # Vision par ordinateur --> "challenge_9"
-    # Pepper --> "challenge_10"
-    # Coffre avec cervo --> "challenge_11"
+    # Coffre avec cervo --> "challenge_10"
 
-Pour connecter les esp32 au serveur MQTT :
+### Interfaces joueur et developpeur
 
-```cpp
-#include <WiFi.h>
-#include <PubSubClient.h>   // Librairie à télecharger
-
-// Informations WiFi salle robotique
-const char* ssid = "CPE@IDIoTsLab";
-const char* password = "Rob4student";
-
-// Broker MQTT
-const char* mqtt_server = "192.168.1.227"; // IP de l'esp32 serveur
-const int mqtt_port = 1883; // Port du broker MQTT
-
-// Protection de la connexion par id et mdp
-const char* mqtt_username = "escape";
-const char* mqtt_password = "game";
-
-// Création des objets WiFi et MQTT
-WiFiClient espClient;
-PubSubClient client(espClient);
-
-void setup(){
-  // Ajouter
-  setup_wifi();
-  client.setServer(mqtt_server, 1883);
-}
-
-void setup_wifi() {
-  delay(10);
-  Serial.println();
-  Serial.print("Connecting to ");
-  Serial.println(ssid);
-
-  WiFi.begin(ssid, password);
-
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-
-  Serial.println("");
-  Serial.println("WiFi connected");
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());
-}
-
-void reconnect() {
-  // Loop until we're reconnected
-  while (!client.connected()) {
-    Serial.print("Attempting MQTT connection...");
-    // Attempt to connect
-     if (client.connect("ESP32Client", mqtt_username, mqtt_password)) { 
-      Serial.println("connected");
-    } else {
-      Serial.print("failed, rc=");
-      Serial.print(client.state());
-      Serial.println(" try again in 5 seconds");
-      // Wait 5 seconds before retrying
-      delay(5000);
-    }
-  }
-}
-
-// Fonction de publication du message MQTT
-void publishMessage(String message) {
- if (client.publish("escape_game/challenges", message.c_str())) {
- Serial.println("Message envoyé avec succès");
- } else {
- Serial.println("Erreur d'envoi du message");
-
- }
-}
-
-void loop() {
-
-  // Vérifie si le client MQTT est toujours connecté, sinon reconnecte
-  if (!client.connected()) {
-  reconnect();
-  }
-  client.loop(); // Gère la communication avec le broker MQTT
-
-  # Dans la condition de victoire, ajouter
-  publishMessage("challenge_x"); //x = votre numero de challenge
-
-
-  delay(100); // Delay for stability
-}
-
-```
+[Voir le readme correspondant](interfaces/README.md)
 
 ## Univers
 
