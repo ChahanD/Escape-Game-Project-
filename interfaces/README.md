@@ -66,8 +66,10 @@ Si cette étape vous est impossible, vous aurez besoin de recoder toutes les ép
    cd S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig/interfaces
    ```
 
-3. **Installez les dépendances** : 
+3. **Installez les dépendances dans un environnement virtuel** : 
    ```bash
+   python -m venv venv
+   source venv/bin/activate
    pip install paho-mqtt pillow playsound tkinter
    ```
 
