@@ -59,10 +59,12 @@ Ci-dessous vous trouverez l'enchaînement des épreuves :
  - 4 boutons
  - Un esp32 beetle-C6
  - Un boîtier imprimé en 3D
+ -Des résistances adaptées pour chaque couleurs ~200 ohm (Tout juste)
 
 **Photos** :
 
 <img src="data_readme/LED.jpg" width="300">
+<img src="data_readme/algo_LED.png" width="300">
 
 ------------------------------------
 
@@ -108,6 +110,40 @@ Voici l'algorigramme de l'épreuve du capteur de poids :
 ![Capteur poids](data_readme/algo_poids.png)
 
 ------------------------------------
+
+### Bras Scara
+
+**Entrée** : Cette épreuve nécessite de savoir quel poids à atteindre.
+**Sortie** : On récupère des indices pour l'épreuve de vision.
+
+**Materiel** :
+  - Un bras scara composé de 2 dynamixels, un electro aimant, et une arduino nano.
+  - Une manette.
+  - Des pièces de 1,2,5 centimes pour atteindre le poids correct.
+  - Une boite avec un dessus de plexiglass (pas réalisée)
+  - L'adaptateur usb pour les dynamixels, le cable usb micro pour l'arduino et la prise 12v.
+
+**Photos** :
+
+
+**Lancement** 
+
+Il y a deux launch files dans le workspace scara. L'ordre de lancement est important!
+
+```ros2 launch scara_joy scara1.launch.py```
+
+Il faut ensuite etre sur que la manette fonctionne, en bougeant les joysticks, des messages indiquant le fonctionnement apparaissent.
+Il peut y avoir un probleme de port usb, dans ce cas il faut changer la ligne 19 dans ```emagnet.py``` pour mettre le bon port.
+
+Ensuite on lance 
+
+```ros2 launch scara_cpe_description scara.launch.py```
+
+Le bras devrait bouger et se mettre a la position 0,0, et il est ensuite contrable avec la manette.
+
+
+------------------------------------
+
 
 ### Labyrinthe
 
@@ -263,12 +299,13 @@ Vous trouverez le README de l'épreuve de vision [ici](Vision_challenge_8/README
 
 **Materiel** :
  - 2 esp32 display TTGO
- - 8 boutons avec 8 résistances
+ - 8 boutons avec 8 résistances 10k
  - Deux boîtiers imprimés en 3D
 
 **Photos** :
 
 <img src="data_readme/ecrans_symboles.jpg" width="300">
+<img src="data_readme/algo_symb.png" width="300">
 
 ------------------------------------
 
