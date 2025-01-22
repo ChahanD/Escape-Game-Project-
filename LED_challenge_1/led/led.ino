@@ -227,6 +227,7 @@ bool verif(){
 
 void victoire() {
   bool fini=true;
+  bool messageSent = false; 
   while(fini){
     for (int i=0; i<=3;i++){
       digitalWrite(led1,HIGH);
@@ -272,7 +273,12 @@ void victoire() {
       if(numbcycle!=4){
         fini=false;
       }
-      else{publishMessage("challenge_1");}
+      else {
+        if (!messageSent) {
+          publishMessage("challenge_1");
+          messageSent = true; // Marque le message comme envoyé
+        }
+        }
     }
   }
 }

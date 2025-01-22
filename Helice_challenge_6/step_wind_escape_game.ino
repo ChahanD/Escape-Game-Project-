@@ -109,7 +109,6 @@ void victoire(){
  publishMessage();
  blinkAllLeds(3); // Clignote 3 fois toutes les LEDs
  delay(3000); // Attendre que "gagner" soit lu
- resetLeds(); // Réinitialiser les LEDs
  }
 
 }
@@ -149,12 +148,4 @@ void blinkAllLeds(int times) {
  }
  delay(500); // Attendre encore
  }
-}
-
-void resetLeds() {
- // Éteindre toutes les LEDs
- for (int i = 0; i < numLed; i++) {
- digitalWrite(ledPins[i], LOW);
- }
- delay(500); // Attendre un peu avant de recommencer
 }
