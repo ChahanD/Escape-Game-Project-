@@ -152,13 +152,24 @@ Vous trouverez le README de l'épreuve de Pepper [ici](Pepper_challenge_4/README
 **Entrée** : Il faut récuperer l'hélice et la brancher au moteur \
 **Sortie** : On obtient un code à 5 chiffres permettant de récuperer le crochet de l'épreuve du fil métallique securisé par un cadenas à code
 
-**Materiel** :
-  - Un esp32 beetle-c6
-  - 6 LED rouges avec 6 résistances de 220 Ohms
+**Principe du jeu :** \
+Les joueurs soufflent dans une hélice attachée à un moteur. La rotation de l’hélice est captée et traduite en une progression lumineuse affichée par 6 LEDs rouges. Pour gagner les joueurs doivent allumer les 6 LEDs.
+
+**Materiel** : 
+  - Un esp32 Beetle-c6
+  - 6 LED rouges 
+  - 6 résistances de 220 Ohms (Limitent le courant pour protéger les LEDs)
   - Un servo-moteur
   - Une boite imprimée en 3D
   - Une hélice avec un coté pour mettre un aimant et l'autre coté pour fixer au moteur
   - Un adaptateur moteur/hélice imprimé en 3D
+
+**Fonctionnement du code** \
+Voici l'algorithme du jeu : 
+<img src="data_readme/algo_helice.png" width="300">
+
+**Schéma de Connexion :**
+<img src="data_readme/montage_helice.png" width="300">
 
 **Photos** :
 
@@ -174,16 +185,49 @@ Vous trouverez le README de l'épreuve de Pepper [ici](Pepper_challenge_4/README
 **Entrée** :  Alimentation des câbles et code pour dévérouiller le cadena\
 **Sortie** : Allume 1 écran 
 
-**Materiel** :
-  - fil de fer
-  - 1 esp32 beetle-c6
-  - 1 résistance 470 ohm
-  - 1 transistor NPN (2222A)
-  - 1 beeper actif
-  - 1 cadena
+
+**Principe du jeu :** \
+Un fil métallique est fixé sur un support formant un parcours. Le joueur tient un crochet relié à une poignée. L'objectif est de déplacer cet anneau du début à la fin du fil sans le toucher.
+Si l'anneau touche le fil métallique, un contact est détecté, ce qui déclenche un son et le joueur perds 10 secondes.
+Le joueur gagne s'il arrive au bout du parcours.
+
+**Matériel :** 
+- Fil métallique : Forme le parcours du jeu.
+- ESP32 Beetle-C6 : Microcontrôleur responsable du traitement des signaux et de la communication avec le serveur.
+- Résistance de 470 ohms : Limite le courant entrant dans la base du transistor.
+- Transistor NPN (2222A) : Permet de contrôler le beeper avec un faible signal de l'ESP32.
+- Beeper actif : Émet un son lorsque le crochet touche le fil.
+- Cadenas : Sert à empêcher les joueurs de jouer avant d'avoir validé le jeu précédent.
+
+**Technologies utilisées :**
+1. ESP32 Beetle-C6 \
+Réagit au contact entre le fil métallique et l'anneau.
+Active le beeper via un signal GPIO en cas de détection de contact.
+2. Transistor NPN et Résistance \
+Le beeper actif nécessite une alimentation de 5V, mais les GPIO de l'ESP32 ne délivrent qu’environ 3.3V.
+Solution :
+Le Vin de l'ESP32 fournit les 5V nécessaires au beeper.
+Un transistor NPN (2222A) est utilisé comme interrupteur pour activer ou désactiver le beeper.
+Une résistance de 470 Ω est placée en série avec la base du transistor pour limiter le courant d'entrée.
+3. Communication MQTT \
+Permet à l'ESP32 de publier des messages pour signaler :
+Les contacts détectés entre le crochet et le fil.
+Le succès du joueur lorsqu'il atteint la fin du parcours (contact entre le crochet et l'anneau final).
+Exemple de messages envoyés :
+"fail_0:10" en cas de pénalité.
+"challenge_7" si le parcours est terminé.
+
+
+**Fonctionnement du code** \
+Voici l'algorithme du jeu : 
+<img src="data_readme/algo_fil.png" width="300">
+
+**Schéma de Connexion :**
+<img src="data_readme/montage_fil.png" width="300">
+
+
 
 **Photos** :
-
 <img src="data_readme/fil_fer.jpg" width="300">
 
 ------------------------------------
