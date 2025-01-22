@@ -1,4 +1,46 @@
-# Escape Game
+# Escape Game - Projet Majeur
+
+## Introduction
+
+Dans ce projet de majeure, nous avons conçu et réalisé un escape game intégrant des épreuves basées sur la robotique et l'électronique interactive. L'objectif était de créer une expérience immersive où les joueurs, confrontés à des défis variés, doivent résoudre des énigmes technologiques pour progresser dans le jeu.
+
+Pour atteindre cet objectif, nous avons utilisé un large éventail de matériels, notamment le robot humanoïde Pepper, divers capteurs (poids, infrarouge, etc.), des actionneurs, des cartes électroniques, des moteurs, des LEDs, ainsi que des pièces imprimées en 3D. Ces éléments ont permis de rendre chaque épreuve unique et engageante.
+
+Côté logiciel, nous avons exploité des technologies avancées comme MQTT pour la communication en réseau, le traitement d'image à l'aide de Python et OpenCV pour des épreuves de vision, ainsi que la programmation embarquée via Arduino IDE pour piloter des composants électroniques. Cette intégration de matériel et de logiciel a permis de créer un environnement interactif et immersif pour les joueurs.
+
+## Table des matières
+
+- [Introduction](#introduction)
+- [Table des matières](#table-des-matières)
+- [Épreuves](#épreuves)
+  - [Jeu de LED](#jeu-de-led)
+  - [Câbles de couleur](#câbles-de-couleur)
+  - [Capteur poids](#capteur-poids)
+  - [Bras Scara](#bras-scara)
+  - [Labyrinthe](#labyrinthe)
+  - [Pepper](#pepper)
+  - [Hélice](#hélice)
+  - [Fil métallique](#fil-métallique)
+  - [Ecrans symboles](#écrans-symboles)
+  - [Vision](#vision)
+  - [Coffre trésor](#coffre-trésor)
+- [Interface](#interface)
+  - [Serveur Mqqt](#serveur-mqqt)
+- [Univers](#univers)
+  - [*Thème : "Le Laboratoire du Futur : Réactiver Nova"*](#thème--le-laboratoire-du-futur--réactiver-nova)
+  - [*Contexte :*](#contexte)
+  - [*Épreuve 1 : "Jeu de LED"*](#épreuve-1--jeu-de-led)
+  - [*Épreuve 2 : "Câbles colorés"*](#épreuve-2--câbles-colorés)
+  - [*Épreuve 3 : "Capteur de poids"*](#épreuve-3--capteur-de-poids)
+  - [*Épreuve 4 : "Labyrinthe"*](#épreuve-4--labyrinthe)
+  - [*Épreuve 5 : "Pepper"*](#épreuve-5--pepper)
+  - [*Épreuve 6 : "Hélice"*](#épreuve-6--hélice)
+  - [*Épreuve 7 : "Fil métallique"*](#épreuve-7--fil-métallique)
+  - [*Épreuve 8 : "Vision"*](#épreuve-8--vision)
+  - [*Épreuve 9 : "Ecran symbole"*](#épreuve-9--écran-symbole)
+  - [*Épreuve 10 : "Coffre"*](#épreuve-10--coffre)
+  - [Solutions](#solutions)
+- [Conclusion](#conclusion)
 
 ## Épreuves
 
@@ -399,27 +441,28 @@ Trouvez la combinaison correcte d’objets pour atteindre précisément le poids
   - Pepper pose des questions.
 - *Résultat :* Une fois les bonnes réponses données, Pepper délivre un indice pour la prochaine étape.
 
----
-
-### *Épreuve 6 : "Vision"*
-- *Narration :* Vous activez le système de vision de Nova. Elle vous met au défi de tester ses capacités en identifiant une série d’objets ou d’animaux à partir de fragments d’images.
-- *Mécanique :* Les joueurs doivent placer les bons animaux au bons endroits. 
-- *Résultat :* Une fois le système de vision validé un écran s'allume 
 
 --- 
 
-### *Épreuve 7 : "Hélice"*
+### *Épreuve 6 : "Hélice"*
 - *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
 - *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
 - *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
 
 ---
 
-### *Épreuve 8 : "Fil métallique"*
+### *Épreuve 7 : "Fil métallique"*
 - *Narration :* Le système de sécurité de Nova a été compromis. Un fil métallique fragile traverse un parcours semé d’embûches. Vous devez avancer sans le toucher, sous peine de déclencher une alarme. Restez concentrés et faites preuve de précision pour éviter le moindre contact.
 - *Mécanique :* Les joueurs doivent suivre le fil métallique sans le toucher.
 - *Résultat :* Une fois l’épreuve réussie, un écran s'allume.
 
+---
+
+### *Épreuve 8 : "Vision"*
+- *Narration :* Vous activez le système de vision de Nova. Elle vous met au défi de tester ses capacités en identifiant une série d’objets ou d’animaux à partir de fragments d’images.
+- *Mécanique :* Les joueurs doivent placer les bons animaux au bons endroits. 
+- *Résultat :* Une fois le système de vision validé un écran s'allume 
+ 
 ---
 
 ### *Épreuve 9 : "Ecran symbole"*
@@ -440,3 +483,11 @@ Attention : Ne vous trompez pas !
 
 ### Solutions
 Voir comment résoudre chaque épreuve dans le fichier [solutions.txt]()
+
+## Conclusion
+
+Pour en conclure, ce projet d'escape game a représenté une opportunité unique de combiner nos compétences en robotique, programmation, et électronique dans un contexte ludique et stimulant. En concevant un jeu complexe où chaque épreuve s'insère dans une progression logique, nous avons appris à travailler en équipe, à gérer des contraintes techniques variées et à intégrer différentes technologies.
+
+Chaque épreuve a apporté son lot de défis techniques et créatifs. Nous avons dû résoudre des problèmes allant de la conception mécanique (ex : impression 3D pour les boîtiers) à l'optimisation de la communication entre les éléments du jeu, tout en assurant une expérience utilisateur fluide et intuitive. Ce processus nous a permis de consolider nos compétences techniques tout en développant notre esprit d'analyse et de collaboration.
+
+Enfin, ce projet nous a offert une vision concrète de la façon dont les technologies de pointe peuvent s'intégrer dans des systèmes interactifs pour offrir une expérience immersive. La mise en place de l'univers narratif et des mécaniques de jeu a ajouté une dimension créative qui a enrichi notre compréhension du travail multidisciplinaire.
