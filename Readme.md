@@ -21,9 +21,9 @@ Côté logiciel, nous avons exploité des technologies avancées comme MQTT pour
   - [Pepper](#pepper)
   - [Hélice](#hélice)
   - [Fil métallique](#fil-métallique)
-  - [Ecrans symboles](#écrans-symboles)
   - [Vision](#vision)
-  - [Coffre trésor](#coffre-trésor)
+  - [Ecrans symboles](#écrans-symboles)
+  - [Coffre](#coffre)
 - [Interface](#interface)
   - [Serveur Mqqt](#serveur-mqqt)
 - [Univers](#univers)
@@ -194,23 +194,6 @@ Voici l'algorigramme de l'épreuve du capteur de poids :
 
 <img src="data_readme/fil_fer.jpg" width="300">
 
-
-------------------------------------
-
-### Ecrans symboles
-
-**Entrée** :  Allumage des écrans\
-**Sortie** : Chaque écran affiche deux des numéros du code à 4 chiffres pour l'ouverture du coffre
-
-**Materiel** :
- - 2 esp32 display TTGO
- - 8 boutons avec 8 résistances
- - Deux boîtiers imprimés en 3D
-
-**Photos** :
-
-<img src="data_readme/ecrans_symboles.jpg" width="300">
-
 ------------------------------------
 
 ### Vision
@@ -234,9 +217,28 @@ Voici l'algorigramme de l'épreuve de vision :
 
 ![Vision](data_readme/algo_vision.png)
 
+Vous trouverez le README de l'épreuve de vision [ici](Vision_challenge_8/README.md).
+
+
 ------------------------------------
 
-### Coffre trésor
+### Ecrans symboles
+
+**Entrée** :  Allumage des écrans\
+**Sortie** : Chaque écran affiche deux des numéros du code à 4 chiffres pour l'ouverture du coffre
+
+**Materiel** :
+ - 2 esp32 display TTGO
+ - 8 boutons avec 8 résistances
+ - Deux boîtiers imprimés en 3D
+
+**Photos** :
+
+<img src="data_readme/ecrans_symboles.jpg" width="300">
+
+------------------------------------
+
+### Coffre
 
 **Entrée** : Code donné en deux parties par l'épreuve des écrans symboles \
 **Sortie** : Ouverture du coffre et accès au trésor
@@ -259,6 +261,8 @@ Voici l'algorigramme de l'épreuve de vision :
 Voici l'algorigramme de l'épreuve du coffre :
 
 ![Coffre](data_readme/algo_coffre.png)
+
+Vous trouverez le README du coffre [ici](Coffre_challenge_10/README.md).
 
 ------------------------------------
 
@@ -483,6 +487,14 @@ Attention : Ne vous trompez pas !
 
 ### Solutions
 Voir comment résoudre chaque épreuve dans le fichier [solutions.txt]()
+
+## Possibilités d'amélioration
+
+- Ajouter des épreuves supplémentaires pour augmenter la durée de jeu
+- Intégrer des mécanismes de scoring pour encourager la compétition entre les joueurs
+- Serveur ne dépendant pas du réseau wifi de la salle de robotique afin de pouvoir jouer dans d'autres lieux
+- Ajouter des énigmes plus complexes pour augmenter la difficulté
+- Intégrer des éléments de réalité augmentée pour une expérience plus immersive
 
 ## Conclusion
 
