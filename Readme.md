@@ -168,7 +168,7 @@ Les joueurs soufflent dans une hélice attachée à un moteur. La rotation de l�
 Voici l'algorithme du jeu : 
 <img src="data_readme/algo_helice.png" width="300">
 
-**Schéma de Connexion :**
+**Montage :**
 <img src="data_readme/montage_helice.png" width="300">
 
 **Photos** :
@@ -222,7 +222,7 @@ Exemple de messages envoyés :
 Voici l'algorithme du jeu : 
 <img src="data_readme/algo_fil.png" width="300">
 
-**Schéma de Connexion :**
+**Montage :**
 <img src="data_readme/montage_fil.png" width="300">
 
 
