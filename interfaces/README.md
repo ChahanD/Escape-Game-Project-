@@ -65,7 +65,7 @@ Cette application est une interface utilisateur pour un jeu d'évasion (escape g
 
 2. **Installez les dépendances** : 
    ```bash
-   pip install paho-mqtt pillow playsound
+   pip install paho-mqtt pillow playsound tkinter
    ```
 
 3. **Lancez le programme** :
