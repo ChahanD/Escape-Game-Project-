@@ -97,7 +97,7 @@ def stop_timer():
 
 # MQTT callback pour recevoir des messages
 def on_message(client, userdata, msg):
-    global photo
+    global photo1, photo2
     message = msg.payload.decode()
     if message == "start":
         start_timer()
@@ -123,11 +123,10 @@ def on_message(client, userdata, msg):
             image_path = "Images/Indices/Aide_fils.png"
             image = Image.open(image_path)  # Charger l'image
             image = image.resize((500, 550))  # Redimensionner l'image
-            photo = ImageTk.PhotoImage(image)  # Convertir pour tkinter
+            photo1 = ImageTk.PhotoImage(image)  # Convertir pour tkinter
 
-            
             # Mettre à jour le label existant avec l'image
-            clue_label_user.config(image=photo)
+            clue_label_user.config(image=photo1)
         
         if message == "challenge_2": # Fils de couleur
             # Mettre à jour le label avec du texte
@@ -149,10 +148,7 @@ def on_message(client, userdata, msg):
             clue_label_user.config(text=formatted_list, image="", font=("Helvetica", 40), fg="blue", bg="white")
 
         if message == "challenge_4": # Pepper
-            clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
-
-        if message == "challenge_5": # Labyrinthe
-            pass
+            clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")            
         
         if message == "challenge_6": # Hélice
             publish_message("go_challenge_fil")
@@ -161,10 +157,10 @@ def on_message(client, userdata, msg):
             image_path = "Images/Indices/code.png"
             image = Image.open(image_path)  # Charger l'image
             image = image.resize((500, 500))  # Redimensionner l'image
-            photo = ImageTk.PhotoImage(image)  # Convertir pour tkinter
+            photo2 = ImageTk.PhotoImage(image)  # Convertir pour tkinter
 
             # Mettre à jour le label existant avec l'image
-            clue_label_user_right.config(text="", image=photo, font=("Helvetica", 50), fg="blue", bg="white")
+            clue_label_user_right.config(image=photo2)
 
 
         if message == "challenge_7": # Fil métallique
@@ -227,7 +223,7 @@ for i, challenge_id in enumerate(challenges):
 clue_label_user = tk.Label(user_window, background="white")
 clue_label_user.grid(row=2, column=0, columnspan=5)
 clue_label_user_right = tk.Label(user_window, background="white")
-clue_label_user_right.grid(row=2, column=6, columnspan=5)
+clue_label_user_right.grid(row=2, column=5, columnspan=5)
 
 
 

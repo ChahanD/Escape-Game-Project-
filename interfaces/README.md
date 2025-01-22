@@ -7,8 +7,8 @@ Cette application est une interface utilisateur pour un jeu d'évasion (escape g
 1. **Fenêtre développeur** : permet de surveiller l'état des défis et de contrôler manuellement certains aspects du jeu.
 2. **Fenêtre utilisateur** : est utilisée par les joueurs pour recevoir des indices et visualiser le temps restant.
 
-<img scr="Images/data_readme/user_interface.png" width="200">
-<img scr="Images/data_readme/dev_interface.png" width="200">
+<img src="Images/data_readme/user_interface.png" width="400">
+<img src="Images/data_readme/dev_interface.png" width="400">
 
 ## Fonctionnalités principales
 
