@@ -1,0 +1,36 @@
+/* Styles spécifiques pour la page des boutons */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 60px; /* Espacement vertical entre les lignes */
+    column-gap: 20px; /* Espacement horizontal entre les boutons */
+    justify-items: center;
+    margin: 40px auto;
+    max-width: 1200px; /* Pour centrer la grille */
+}
+
+.button {
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 15px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
