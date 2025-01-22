@@ -68,7 +68,7 @@ Si cette étape vous est impossible, vous aurez besoin de recoder toutes les ép
 
 3. **Installez les dépendances dans un environnement virtuel** : 
    ```bash
-   python -m venv venv
+   python3 -m venv venv
    source venv/bin/activate
    pip install paho-mqtt pillow playsound tkinter
    ```
