@@ -67,11 +67,11 @@ Pepper :
   - **Mauvaise réponse** : Redirige vers la page d'accueil. Les joueurs doivent répondre correctement à toutes les questions d'affilée pour arriver à la dernière page.
 
 ### **c. Intégration MQTT**
-- Lorsqu'une phrase spécifique est dite par Pepper (`"A gauche il domine les montagnes et les forêts prêt à protéger son territoire Au centre des plaines il guide les autres animaux et les protège A droite elle surveille les plaines et les montagnes toujours prête à fuir"`), le message `challenge_4` est envoyé au serveur MQTT, pour que l'épreuve soit valider et qu'ils puissent passer à autre chose.
+- Lorsque l'on touche la main du pepper, il dit la phtase suivante :`"A gauche il domine les montagnes et les forêts prêt à protéger son territoire Au centre des plaines il guide les autres animaux et les protège A droite elle surveille les plaines et les montagnes toujours prête à fuir"`, aini le message `challenge_4` est envoyé au serveur MQTT, pour que l'épreuve soit valider et qu'ils puissent passer à autre chose.
 
 - **Installation pour le broker** :
     - Pour pouvoir communiquer avec le serveur nous avons du installer `paho-mqtt`sur le robot.
-    - Pour cela nous avons récupéré la version compatible avec python 2.7 nous l'avons mis sur le `home`du robot et nous avons installer le tout grâce au setup.py. La version de paho-mqtt zippé est présente ici : 
+    - Pour cela nous avons récupéré la version compatible avec python 2.7 nous l'avons mis sur le `home`du robot et nous avons installer le tout grâce au setup.py. La version de paho-mqtt zippé est présente ici : [paho-mqtt](paho-mqtt-1.6.1.tar)
     - Ensuite dans le code nous devons rajouter ces deux lignes pour que paho-mqtt soit reconnu :
     ```python
     import sys
