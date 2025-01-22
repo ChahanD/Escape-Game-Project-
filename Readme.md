@@ -161,11 +161,11 @@ Les joueurs soufflent dans une hélice attachée à un moteur. La rotation de l�
   - 6 résistances de 220 Ohms (Limitent le courant pour protéger les LEDs)
   - Un servo-moteur
   - Une boite imprimée en 3D
-  - Une hélice avec un coté pour mettre un aimant et l'autre coté pour fixer au moteur
+  - Une hélice avec un coté pour mettre un aimant et l'autre coté pour fixer au moteur imprimée en 3D
   - Un adaptateur moteur/hélice imprimé en 3D
 
-**Fonctionnement du code** \
-Voici l'algorithme du jeu : \
+**Algorigramme** \
+Voici l'algorigramme de l'épreuve de l'hélice : \
 <img src="data_readme/algo_helice.png" width="300">
 
 **Montage :** \
@@ -218,8 +218,8 @@ Exemple de messages envoyés :
 "challenge_7" si le parcours est terminé.
 
 
-**Fonctionnement du code** \
-Voici l'algorithme du jeu : \
+**Algorigramme** \
+Voici l'algorigramme de l'épreuve : \
 <img src="data_readme/algo_fil.png" width="300">
 
 **Montage :** \
