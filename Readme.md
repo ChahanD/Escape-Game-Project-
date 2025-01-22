@@ -8,6 +8,10 @@ Pour atteindre cet objectif, nous avons utilisé un large éventail de matériel
 
 Côté logiciel, nous avons exploité des technologies avancées comme MQTT pour la communication en réseau, le traitement d'image à l'aide de Python et OpenCV pour des épreuves de vision, ainsi que la programmation embarquée via Arduino IDE pour piloter des composants électroniques. Cette intégration de matériel et de logiciel a permis de créer un environnement interactif et immersif pour les joueurs.
 
+Voici les vidéos disponibles sur ce projet :
+ - [Pitch vidéo de l'escape game](https://youtu.be/09Q3UKofZAY)
+ - [Installation de l'escape game](https://youtu.be/sv5BqVjxGpg)
+
 ## Table des matières
 
 - [Introduction](#introduction)
