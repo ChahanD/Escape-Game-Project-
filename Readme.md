@@ -476,6 +476,10 @@ Attention : Ne vous trompez pas !
   - Le coffre est équipé d’un servo motorisé et s’ouvre uniquement lorsque les joueurs trouvent la bonne combinaison. Les indices pour le code ont été disséminés dans les épreuves précédentes.
 - *Résultat :* Une fois le coffre ouvert, les joueurs recoivent des bonbons.
 
+### *Fin du jeu*
+- *Narration :* Systèmes principaux restaurés. Analyse des données… Succès !
+Félicitations, équipe de réparation. Grâce à votre ingéniosité, votre collaboration et votre courage, RoboGenesis est sauvé. Les robots ont été stabilisés et le laboratoire peut reprendre ses activités.
+En signe de gratitude, voici une petite récompense pour votre bravoure. Mais rappelez-vous, le futur repose toujours entre vos mains. Continuez à inventer, explorer, et protéger.
 
 ### Solutions
 Voir comment résoudre chaque épreuve dans le fichier [solutions.txt]()
