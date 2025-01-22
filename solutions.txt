@@ -11,14 +11,46 @@ Câbles de couleur
 
 Capteur poids
 
-    Mettre 5kg sur le capteur
+    Mettre 32g sur le capteur
 
-Bras Scara
+Pepper
+
+    Le code UiMnXpQr permet de lancer le Pepper (il faut défiler la liste sur la tablette du Pepper pour le trouver)
+
+
+    Question 1 : Quel est le composant principal d'un robot pour prendre des décisions ?
+    Processeur
+
+    Question 2 : Comment appelle-t-on un robot qui imite un humain ?
+    Humanoïde
+
+    Question 3 : Quel composant permet à un robot de détecter son environnement ?
+    Capteur
+
+    Question 4 : Quel est le mot pour décrire un ensemble d’instructions d’un robot ?
+    Programme
+
+    Question 5 : Quel est le rôle du moteur dans un robot ?
+    Mouvement
+
+    Question 6 : Quel type de robot explore les surfaces planétaires ?
+    Rover
+
+    Question 7 : Quel mot décrit la capacité d’un robot à apprendre ?
+    Apprentissage
+
+    Question 8 : Dans quelle industrie les robots sont-ils essentiels ?
+    Automobile
+
+    Question 9 : Quel est le principal défi des robots autonomes ?
+    Navigation
+
+    Question 10 : Quelle énergie les robots utilisent-ils souvent ?
+    Solaire
 
 Labyrinthe
 
-    Récuperez l'hélice et branchez là au moteur du boitier avec le cercle de LED
-    Les réponses voulues sont : 
+    Récuperez l'hélice et son code à l'arrière et branchez là au moteur du boitier avec le cercle de LED
 
 Hélice
 
@@ -26,9 +58,17 @@ Hélice
 
 Fil métallique
 
+    Aucun cheat code, juste du talent
+
 Ecrans symboles
+
+    Mettez-les à coté l'un de l'autre
 
 Vision
 
+    Ours à gauche, zèbre au centre, giraffe à droite
 
 Coffre trésor
+
+    Le code d'ouverture est 2012
+    Le code de fermeture est 0000
