@@ -113,7 +113,7 @@ def on_message(client, userdata, msg):
         p = float(re.search(pattern, message).group(1))
 
         # Mettre à jour le label avec du texte
-        clue_text = f"\nPoids actuel : {p}"
+        clue_text = f"\nPoids actuel : {p} g"
         clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
 
     if message.startswith("challenge_") and timer_running:
