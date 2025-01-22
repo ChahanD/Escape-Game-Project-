@@ -91,6 +91,8 @@ def stop_timer():
     # Afficher "Bravo !" en vert
     penalty_win_label_dev.config(text=f"Bravo !", fg="green")
     penalty_win_label_user.config(text=f"Bravo !", fg="green")
+
+    playsound("univers/Victoire.mp3")
     
 
 # MQTT callback pour recevoir des messages
@@ -126,7 +128,6 @@ def on_message(client, userdata, msg):
             
             # Mettre à jour le label existant avec l'image
             clue_label_user.config(image=photo)
-            clue_label_user.image = photo
         
         if message == "challenge_2": # Fils de couleur
             # Mettre à jour le label avec du texte
@@ -151,18 +152,25 @@ def on_message(client, userdata, msg):
             clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
 
         if message == "challenge_5": # Labyrinthe
-            # Mettre à jour le label avec du texte
-            clue_text = f"Ce code pourrait \nvous être utile:\n code"
-            clue_label_user_right.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
+            pass
         
         if message == "challenge_6": # Hélice
             publish_message("go_challenge_fil")
 
-            # Mettre à jour le label avec du texte
-            clue_text = "Le fil métallique est activé!"
-            clue_label_user.config(text=clue_text, image="", font=("Helvetica", 50), fg="blue", bg="white")
+            # Charger l'image
+            image_path = "Images/Indices/code.png"
+            image = Image.open(image_path)  # Charger l'image
+            image = image.resize((500, 500))  # Redimensionner l'image
+            photo = ImageTk.PhotoImage(image)  # Convertir pour tkinter
+
+            # Mettre à jour le label existant avec l'image
+            clue_label_user_right.config(text="", image=photo, font=("Helvetica", 50), fg="blue", bg="white")
+
 
         if message == "challenge_7": # Fil métallique
+            clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+
+        if message == "challenge_8": # Vision
             clue_label_user.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
 
         if message == "challenge_10":  # Coffre
@@ -217,9 +225,9 @@ for i, challenge_id in enumerate(challenges):
 
 # Cadres pour les indices
 clue_label_user = tk.Label(user_window, background="white")
-clue_label_user.grid(row=2, column=0, columnspan=6)
+clue_label_user.grid(row=2, column=0, columnspan=5)
 clue_label_user_right = tk.Label(user_window, background="white")
-clue_label_user_right.grid(row=2, column=7, columnspan=4)
+clue_label_user_right.grid(row=2, column=6, columnspan=5)
 
 
 
