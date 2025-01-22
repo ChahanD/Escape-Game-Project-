@@ -188,7 +188,11 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   boolloop=true;
   messagerecu=true;
   nombcycles=incom.cycles;
-  if (nombcycles==5){victoire();publishMessage("challenge_9");switchmain = 2;}
+  Serial.println(nombcycles);
+  if(nombcycles==5){
+  victoire2();
+  }
+  
 }
 
 void setup() {
@@ -296,6 +300,7 @@ void publishMessage(String message) {
 
 
 void loop() {
+  if (nombcycles==5){publishMessage("AAAAAAAAAAAAAAAAA");delay(1000);switchmain = 2;victoire();}
   if (!client.connected()) {
   reconnect();
   }
@@ -465,4 +470,9 @@ void answering(){
     delay(500);
     tft.fillScreen(TFT_RED);
     delay(500);
+  }
+
+
+  void victoire2(){
+    publishMessage("challenge_9");
   }

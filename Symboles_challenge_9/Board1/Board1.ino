@@ -160,6 +160,7 @@ int but2 = 22;
 int but3 = 17;
 int but4 = 2;
 bool boolloop=true;
+int victoirefirst=false;
 bool debut=false;
 bool messagerecu=false;
 int nombcycles=0;
@@ -190,7 +191,10 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   boolloop=true;
   messagerecu=true;
   nombcycles=incom.cycles;
-  if (nombcycles==5){victoire();publishMessage("challenge_9");switchmain = 2;}
+  Serial.println(nombcycles);
+  if(nombcycles==5){
+    victoire2();
+  }
 }
 
 // Fonction de connexion Wi-Fi
@@ -251,7 +255,9 @@ void publishMessage(String message) {
   }
 }
 
-
+void victoire2(){
+  publishMessage("challenge_9");
+}
 
 void setup() {
   setup_wifi();
@@ -435,7 +441,11 @@ void answering(){
     Serial.print("Compte a rebours terminé");
   }
 
+
+  
+
   void victoire(){
+
     while(true){
     tft.fillScreen(TFT_GREEN);
     delay(500);
