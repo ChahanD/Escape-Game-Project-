@@ -165,9 +165,13 @@ def on_message(client, userdata, msg):
 
         if message == "challenge_7": # Fil métallique
             clue_label_user_right.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+            publish_message("go_ecran_2")
+
 
         if message == "challenge_8": # Vision
             clue_label_user.config(text="", image="", font=("Helvetica", 50), fg="blue", bg="white")
+            publish_message("go_ecran_1")
+
 
         if message == "challenge_10":  # Coffre
             stop_timer()
