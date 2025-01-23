@@ -8,9 +8,11 @@ Pour atteindre cet objectif, nous avons utilisé un large éventail de matériel
 
 Côté logiciel, nous avons exploité des technologies avancées comme MQTT pour la communication en réseau, le traitement d'image à l'aide de Python et OpenCV pour des épreuves de vision, ainsi que la programmation embarquée via Arduino IDE pour piloter des composants électroniques. Cette intégration de matériel et de logiciel a permis de créer un environnement interactif et immersif pour les joueurs.
 
-Voici les vidéos disponibles sur ce projet :
+Voici les supports disponibles sur ce projet :
  - [Pitch vidéo de l'escape game](https://youtu.be/09Q3UKofZAY)
  - [Installation de l'escape game](https://youtu.be/sv5BqVjxGpg)
+ - [Présentation du projet](https://gitlab.com/cpelyon/rob/5eti-2024-2025/projet/Sujet_1_EscapeGame/S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig/-/blob/main/Escape_Game.pdf)
+
 
 ## Table des matières
 
