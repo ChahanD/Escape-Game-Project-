@@ -1,510 +1,493 @@
-# Escape Game - Projet Majeur
+# Escape Game -   Project
 
 ## Introduction
 
-Dans ce projet de majeure, nous avons conçu et réalisé un escape game intégrant des épreuves basées sur la robotique et l'électronique interactive. L'objectif était de créer une expérience immersive où les joueurs, confrontés à des défis variés, doivent résoudre des énigmes technologiques pour progresser dans le jeu.
+In this project, we designed and built an escape game that integrates challenges based on robotics and interactive electronics. The objective was to create an engaging and immersive experience [...] 
 
-Pour atteindre cet objectif, nous avons utilisé un large éventail de matériels, notamment le robot humanoïde Pepper, divers capteurs (poids, infrarouge, etc.), des actionneurs, des cartes électroniques, des moteurs, des LEDs, ainsi que des pièces imprimées en 3D. Ces éléments ont permis de rendre chaque épreuve unique et engageante.
+To reach this goal, we used a wide range of hardware, including the humanoid robot Pepper, various sensors (weight, infrared, etc.), actuators, electronic boards [...] 
 
-Côté logiciel, nous avons exploité des technologies avancées comme MQTT pour la communication en réseau, le traitement d'image à l'aide de Python et OpenCV pour des épreuves de vision, ainsi que la programmation embarquée via Arduino IDE pour piloter des composants électroniques. Cette intégration de matériel et de logiciel a permis de créer un environnement interactif et immersif pour les joueurs.
+On the software side, we used advanced technologies such as MQTT for network communication, image processing using Python and OpenCV for vision challenges, and [...] 
 
-Voici les supports disponibles sur ce projet :
- - [Pitch vidéo de l'escape game](https://youtu.be/09Q3UKofZAY)
- - [Installation de l'escape game](https://youtu.be/sv5BqVjxGpg)
- - [Présentation du projet](https://gitlab.com/cpelyon/rob/5eti-2024-2025/projet/Sujet_1_EscapeGame/S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig/-/blob/main/Escape_Game.pdf)
+Available resources for this project:
+ - [Escape game pitch video](https://youtu.be/09Q3UKofZAY)
+ - [Escape game installation video](https://youtu.be/sv5BqVjxGpg)
+ - [Project presentation](https://gitlab.com/cpelyon/rob/5eti-2024-2025/projet/Sujet_1_EscapeGame/S1_G1_Linnel_Castanier_Esmilaire_Donikian_Reche_Ludwig/-/blob/main/Escape_Game.pdf)
 
 
-## Table des matières
+## Table of contents
 
 - [Introduction](#introduction)
-- [Table des matières](#table-des-matières)
-- [Épreuves](#épreuves)
-  - [Jeu de LED](#jeu-de-led)
-  - [Câbles de couleur](#câbles-de-couleur)
-  - [Capteur poids](#capteur-poids)
-  - [Bras Scara](#bras-scara)
-  - [Labyrinthe](#labyrinthe)
-  - [Pepper](#pepper)
-  - [Hélice](#hélice)
-  - [Fil métallique](#fil-métallique)
+- [Table of contents](#table-of-contents)
+- [Challenges](#challenges)
+  - [LED game](#led-game)
+  - [Colored cables](#colored-cables)
+  - [Weight sensor](#weight-sensor)
+  - [SCARA arm](#scara-arm)
+  - [Maze](#maze)
+  - [Propeller](#propeller)
+  - [Wire loop](#wire-loop)
   - [Vision](#vision)
-  - [Ecrans symboles](#écrans-symboles)
-  - [Coffre](#coffre)
+  - [Symbol screens](#symbol-screens)
+  - [Chest](#chest)
 - [Interface](#interface)
-  - [Serveur Mqqt](#serveur-mqqt)
-- [Univers](#univers)
-  - [*Thème : "Le Laboratoire du Futur : Réactiver Nova"*](#thème--le-laboratoire-du-futur--réactiver-nova)
-  - [*Contexte :*](#contexte)
-  - [*Épreuve 1 : "Jeu de LED"*](#épreuve-1--jeu-de-led)
-  - [*Épreuve 2 : "Câbles colorés"*](#épreuve-2--câbles-colorés)
-  - [*Épreuve 3 : "Capteur de poids"*](#épreuve-3--capteur-de-poids)
-  - [*Épreuve 4 : "Labyrinthe"*](#épreuve-4--labyrinthe)
-  - [*Épreuve 5 : "Pepper"*](#épreuve-5--pepper)
-  - [*Épreuve 6 : "Hélice"*](#épreuve-6--hélice)
-  - [*Épreuve 7 : "Fil métallique"*](#épreuve-7--fil-métallique)
-  - [*Épreuve 8 : "Vision"*](#épreuve-8--vision)
-  - [*Épreuve 9 : "Ecran symbole"*](#épreuve-9--écran-symbole)
-  - [*Épreuve 10 : "Coffre"*](#épreuve-10--coffre)
+  - [MQTT server](#mqtt-server)
+- [Universe](#universe)
+  - [Theme: "The Laboratory of the Future: Reactivate Nova"](#theme-the-laboratory-of-the-future-reactivate-nova)
+  - [Context](#context)
+  - [Challenge 1: "LED Game"](#challenge-1-led-game)
+  - [Challenge 2: "Colored Cables"](#challenge-2-colored-cables)
+  - [Challenge 3: "Weight Sensor"](#challenge-3-weight-sensor)
+  - [Challenge 4: "Maze"](#challenge-4-maze)
+  - [Challenge 5: "Pepper"](#challenge-5-pepper)
+  - [Challenge 6: "Propeller"](#challenge-6-propeller)
+  - [Challenge 7: "Wire Loop"](#challenge-7-wire-loop)
+  - [Challenge 8: "Vision"](#challenge-8-vision)
+  - [Challenge 9: "Symbol Screen"](#challenge-9-symbol-screen)
+  - [Challenge 10: "Chest"](#challenge-10-chest)
   - [Solutions](#solutions)
 - [Conclusion](#conclusion)
 
-## Épreuves
+## Challenges
 
-Ci-dessous vous trouverez l'enchaînement des épreuves : 
+Below you will find the order of the challenges:
 
 <img src="data_readme/epreuves.png" width="600">
 
+### LED game
 
-### Jeu de LED
+Input: This challenge does not require clues or special materials \
+Output: The interface displays instructions for the colored cables challenge
 
-**Entrée** : Cette épreuve ne nécessite pas d'indices ou de matériel \
-**Sortie** : L'interface affiche des instructions pour l'épreuve des câbles de couleur
+Materials:
+ - 4 colored LEDs
+ - 4 buttons
+ - An ESP32 Beetle-C6
+ - A 3D-printed enclosure
+ - Appropriate resistors for each LED color, around 200 Ω (minimal)
 
-**Materiel** :
- - 4 LED de couleurs
- - 4 boutons
- - Un esp32 beetle-C6
- - Un boîtier imprimé en 3D
- -Des résistances adaptées pour chaque couleurs ~200 ohm (Tout juste)
-
-**Photos** :
+Photos:
 
 <img src="data_readme/LED.jpg" width="300">
 <img src="data_readme/algo_LED.png" width="300">
 
-------------------------------------
 
-### Câbles de couleur
 
-**Entrée** : Il faut la fiche d'indice affichée sur l'interface \
-**Sortie** : L'écran sur le boîtier affiche le poids à atteindre pour l'épreuve capteur poids
+### Colored cables
 
-**Materiel** :
- - 10 câbles (de couleurs différentes) et 10 résistances pull-up
- - Un esp32 display TTGO
- - Un boîtier imprimé en 3D
- 
+Input: You need the clue sheet shown on the interface \
+Output: The screen on the enclosure displays the target weight for the weight sensor challenge
 
-**Photos** :
+Materials:
+ - 10 cables (different colors) and 10 pull-up resistors
+ - An ESP32 TTGO display
+ - A 3D-printed enclosure
+
+Photos:
 
 <img src="data_readme/cables.jpg" width="300">
 
+Flowchart:
 
-**Algorigramme** :
+Here is the flowchart for the colored cables challenge:
 
-Voici l'algorigramme de l'épreuve des câbles de couleur :
-
-![Câbles de couleur](data_readme/algo_cables.png)
-
-------------------------------------
-
-### Capteur poids
-
-**Entrée** : Le poids à atteindre indiqué sur l'interface \
-**Sortie** : 
-
-**Materiel** :
- - Capteur de poids (ajouter ref)
- - Bras scara ??
-
-**Photos** :
-
-**Algorigramme** :
-
-Voici l'algorigramme de l'épreuve du capteur de poids :
-
-![Capteur poids](data_readme/algo_poids.png)
-
-------------------------------------
-
-### Bras Scara
-
-**Entrée** : Cette épreuve nécessite de savoir quel poids à atteindre.
-**Sortie** : On récupère des indices pour l'épreuve de vision.
-
-**Materiel** :
-  - Un bras scara composé de 2 dynamixels, un electro aimant, et une arduino nano.
-  - Une manette.
-  - Des pièces de 1,2,5 centimes pour atteindre le poids correct.
-  - Une boite avec un dessus de plexiglass (pas réalisée)
-  - L'adaptateur usb pour les dynamixels, le cable usb micro pour l'arduino et la prise 12v.
-
-**Photos** :
+![Colored cables](data_readme/algo_cables.png)
 
 
-**Lancement** 
 
-Il y a deux launch files dans le workspace scara. L'ordre de lancement est important!
+### Weight sensor
 
-```ros2 launch scara_joy scara1.launch.py```
+Input: The target weight shown on the interface \
+Output: (see linked flowchart / further steps)
 
-Il faut ensuite etre sur que la manette fonctionne, en bougeant les joysticks, des messages indiquant le fonctionnement apparaissent.
-Il peut y avoir un probleme de port usb, dans ce cas il faut changer la ligne 19 dans ```emagnet.py``` pour mettre le bon port.
+Materials:
+ - Weight sensor (reference to be added)
+ - SCARA arm ??
 
-Ensuite on lance 
+Photos:
 
-```ros2 launch scara_cpe_description scara.launch.py```
+Flowchart:
 
-Le bras devrait bouger et se mettre a la position 0,0, et il est ensuite contrable avec la manette.
+Here is the flowchart for the weight sensor challenge:
+
+![Weight sensor](data_readme/algo_poids.png)
 
 
-------------------------------------
+
+### SCARA arm
+
+Input: This challenge requires knowing the target weight.
+Output: You obtain clues for the vision challenge.
+
+Materials:
+ - A SCARA arm made of 2 Dynamixel motors, an electromagnet, and an Arduino Nano
+ - A gamepad
+ - 1, 2, and 5 cent coins to reach the correct weight
+ - A box with a plexiglass top (not built)
+ - USB adapter for Dynamixels, micro USB cable for the Arduino, and a 12V power supply
+
+Photos:
+
+Launch
+
+There are two launch files in the scara workspace. Launch order matters!
+
+ros2 launch scara_joy scara1.launch.py
+
+Make sure the gamepad is working; moving the joysticks should produce messages indicating operation.
+If there is a USB port issue, change line 19 in emagnet.py to set the correct port.
+
+Then launch:
+
+ros2 launch scara_cpe_description scara.launch.py
+
+The arm should move to position 0,0 and then be controllable with the gamepad.
 
 
-### Labyrinthe
 
-**Entrée** : Cette épreuve ne nécessite pas d'indices ou de matériel \
-**Sortie** : On récupère une hélice pour l'épreuve de l'hélice ainsi qu'une liste de mots pour l'épreuve du Pepper
+### Maze
 
-**Materiel** :
-  - Un capteur infrarouge POLOLU-1134 pour détecter la sortie de l'hélice
-  - Un esp32 beetle-C6 pour gérer le capteur
-  - Une planche de plexiglass
-  - Une planche de bois fine
-  - Une pièce imprimée en 3D pour cacher le capteur de sortie et caler l'esp32 et le capteur
-  - Des supports en bois pour tenir le labyrinthe à la verticale
-  - Des murs imprimés en 3D
+Input: This challenge does not require clues or special materials \
+Output: You retrieve a propeller for the propeller challenge and obtain a list of words for the Pepper challenge
 
-**Photos** :
+Materials:
+ - POLOLU-1134 infrared sensor to detect the propeller exit
+ - ESP32 Beetle-C6 to manage the sensor
+ - Plexiglass sheet
+ - Thin wooden board
+ - A 3D-printed piece to hide the exit sensor and secure the ESP32 and sensor
+ - Wooden supports to hold the maze vertically
+ - 3D-printed walls
+
+Photos:
 
 <img src="data_readme/labyrinthe_face.jpg" width="300">
 <img src="data_readme/labyrinthe_back.jpg" width="300">
 
-------------------------------------
+
 
 ### Pepper
 
-**Entrée** : La liste des mots récupérée grâce au labyrinthe \
-**Sortie** : Des énigmes pour trouver quels animaux et où les placer pour l'épreuve vision.
+Input: The list of words obtained from the maze \
+Output: Riddles that indicate which animals to place and where for the vision challenge
 
-**Materiel** :
- - Un robot Pepper
- - Un ordinateur connecté en wifi au robot
+Materials:
+ - A Pepper robot
+ - A computer connected to the robot over Wi‑Fi
 
-**Photos** :
+Photos:
 
 <img src="data_readme/pepper.jpg" width="250">
 
-Vous trouverez le README de l'épreuve de Pepper [ici](Pepper_challenge_4/README.md).
+You can find the README for the Pepper challenge [here](Pepper_challenge_4/README.md).
 
-------------------------------------
 
-### Hélice
 
-**Entrée** : Il faut récuperer l'hélice et la brancher au moteur \
-**Sortie** : On obtient un code à 5 chiffres permettant de récuperer le crochet de l'épreuve du fil métallique securisé par un cadenas à code
+### Propeller
 
-**Principe du jeu :** \
-Les joueurs soufflent dans une hélice attachée à un moteur. La rotation de l’hélice est captée et traduite en une progression lumineuse affichée par 6 LEDs rouges. Pour gagner les joueurs doivent allumer les 6 LEDs.
+Input: Retrieve the propeller and attach it to the motor \
+Output: You obtain a 5-digit code used to get the hook in the wire loop challenge (which is locked with a combination padlock)
 
-**Materiel** : 
-  - Un esp32 Beetle-c6
-  - 6 LED rouges 
-  - 6 résistances de 220 Ohms (Limitent le courant pour protéger les LEDs)
-  - Un servo-moteur
-  - Une boite imprimée en 3D
-  - Une hélice avec un coté pour mettre un aimant et l'autre coté pour fixer au moteur imprimée en 3D
-  - Un adaptateur moteur/hélice imprimé en 3D
+Game principle: \
+Players blow on a propeller attached to a motor. The propeller's rotation is measured and translated into a light progression displayed by 6 red LEDs. To win, players [...]
 
-**Algorigramme** \
-Voici l'algorigramme de l'épreuve de l'hélice : \
+Materials:
+ - An ESP32 Beetle-C6
+ - 6 red LEDs
+ - 6 resistors of 220 Ω (limit current to protect the LEDs)
+ - A servo motor
+ - A 3D-printed box
+ - A 3D-printed propeller with one side for a magnet and the other side to mount on the motor
+ - A 3D-printed motor/propeller adapter
+
+Flowchart \
+Here is the flowchart for the propeller challenge: \
 <img src="data_readme/algo_helice.png" width="300">
 
-**Montage :** \
+Assembly: \
 <img src="data_readme/montage_helice.png" width="300">
 
-**Photos** :
+Photos:
 
 <img src="data_readme/boite_helice.jpg" width="300">
 
 <img src="data_readme/adaptateur_moteur.jpg" width="100">
 <img src="data_readme/adaptateur_helice.jpg" width="109">
 
-------------------------------------
-
-### Fil métallique
-
-**Entrée** :  Alimentation des câbles et code pour dévérouiller le cadena\
-**Sortie** : Allume 1 écran 
 
 
-**Principe du jeu :** \
-Un fil métallique est fixé sur un support formant un parcours. Le joueur tient un crochet relié à une poignée. L'objectif est de déplacer cet anneau du début à la fin du fil sans le toucher.
-Si l'anneau touche le fil métallique, un contact est détecté, ce qui déclenche un son et le joueur perds 10 secondes.
-Le joueur gagne s'il arrive au bout du parcours.
+### Wire loop
 
-**Matériel :** 
-- Fil métallique : Forme le parcours du jeu.
-- ESP32 Beetle-C6 : Microcontrôleur responsable du traitement des signaux et de la communication avec le serveur.
-- Résistance de 470 ohms : Limite le courant entrant dans la base du transistor.
-- Transistor NPN (2222A) : Permet de contrôler le beeper avec un faible signal de l'ESP32.
-- Beeper actif : Émet un son lorsque le crochet touche le fil.
-- Cadenas : Sert à empêcher les joueurs de jouer avant d'avoir validé le jeu précédent.
+Input: Power to the cables and the code to unlock the padlock \
+Output: Lights up one screen
 
-**Technologies utilisées :**
+Game principle: \
+A metal wire is mounted on a support forming a course. The player holds a hook attached to a handle. The goal is to move the ring from the start to the end of the wire without touching it. If the ring touches the wire, a contact is detected, a sound plays, and the player loses 10 seconds. The player wins if they reach the end of the course.
+
+Materials:
+ - Metal wire to form the course
+ - ESP32 Beetle-C6: microcontroller to process signals and communicate with the server
+ - 470 Ω resistor: limits base current to the transistor
+ - NPN transistor (2222A): used to drive the beeper from the ESP32
+ - Active beeper: emits a sound when the hook touches the wire
+ - Padlock: prevents players from playing before the previous challenge is validated
+
+Technologies used:
 1. ESP32 Beetle-C6 \
-Réagit au contact entre le fil métallique et l'anneau.
-Active le beeper via un signal GPIO en cas de détection de contact.
-2. Transistor NPN et Résistance \
-Le beeper actif nécessite une alimentation de 5V, mais les GPIO de l'ESP32 ne délivrent qu’environ 3.3V.
-Solution :
-Le Vin de l'ESP32 fournit les 5V nécessaires au beeper.
-Un transistor NPN (2222A) est utilisé comme interrupteur pour activer ou désactiver le beeper.
-Une résistance de 470 Ω est placée en série avec la base du transistor pour limiter le courant d'entrée.
-3. Communication MQTT \
-Permet à l'ESP32 de publier des messages pour signaler :
-Les contacts détectés entre le crochet et le fil.
-Le succès du joueur lorsqu'il atteint la fin du parcours (contact entre le crochet et l'anneau final).
-Exemple de messages envoyés :
-"fail_0:10" en cas de pénalité.
-"challenge_7" si le parcours est terminé.
+   Detects contact between the metal wire and the ring.
+   Activates the beeper via a GPIO signal when contact is detected.
+2. NPN transistor and resistor \
+   The active beeper needs a 5V supply, but ESP32 GPIOs output about 3.3V.
+   Solution:
+   - Use the ESP32 Vin to provide the 5V required by the beeper.
+   - Use an NPN transistor (2222A) as a switch to control the beeper.
+   - Place a 470 Ω resistor in series with the transistor base to limit current.
+3. MQTT communication \
+   The ESP32 publishes messages to indicate:
+   - Contacts detected between the hook and the wire.
+   - Player success when they reach the end of the course (contact with the final ring).
+   Example messages:
+   - "fail_0:10" for a penalty.
+   - "challenge_7" when the course is completed.
 
-
-**Algorigramme** \
-Voici l'algorigramme de l'épreuve : \
+Flowchart \
+Here is the flowchart for the challenge: \
 <img src="data_readme/algo_fil.png" width="300">
 
-**Montage :** \
+Assembly: \
 <img src="data_readme/montage_fil.png" width="300">
 
-**Photos** : \
+Photos: \
 <img src="data_readme/fil_fer.jpg" width="300">
 
-------------------------------------
+
 
 ### Vision
 
-**Entrée** : Liste d'animaux/objets et indices sur les animaux à placer et leur position \
-**Sortie** : Allumage d'un des écrans pour l'épreuve des écrans symboles
+Input: List of animals/objects and clues about which animals to place and where \
+Output: Lights up one of the screens for the symbol screens challenge
 
-**Materiel** :
- - Un ordinateur
- - Une caméra
- - Des figurines d'animaux
- - Une boite pour positionner les animaux
+Materials:
+ - A computer
+ - A camera
+ - Animal figurines
+ - A box to position the animals
 
-**Photos** :
+Photos:
 
 <img src="data_readme/vision_epreuve.gif" width="300">
 
-**Algorigramme** :
+Flowchart:
 
-Voici l'algorigramme de l'épreuve de vision :
+Here is the flowchart for the vision challenge:
 
 ![Vision](data_readme/algo_vision.png)
 
-Vous trouverez le README de l'épreuve de vision [ici](Vision_challenge_8/README.md).
+You can find the README for the vision challenge [here](Vision_challenge_8/README.md).
 
 
-------------------------------------
 
-### Ecrans symboles
+### Symbol screens
 
-**Entrée** :  Allumage des écrans\
-**Sortie** : Chaque écran affiche deux des numéros du code à 4 chiffres pour l'ouverture du coffre
+Input: Screens are activated \
+Output: Each screen displays two of the digits of the 4-digit code to open the chest
 
-**Materiel** :
- - 2 esp32 display TTGO
- - 8 boutons avec 8 résistances 10k
- - Deux boîtiers imprimés en 3D
+Materials:
+ - 2 ESP32 TTGO displays
+ - 8 buttons with 8 × 10k resistors
+ - Two 3D-printed enclosures
 
-**Photos** :
+Photos:
 
 <img src="data_readme/ecrans_symboles.jpg" width="300">
 <img src="data_readme/algo_symb.png" width="300">
 
-------------------------------------
 
-### Coffre
 
-**Entrée** : Code donné en deux parties par l'épreuve des écrans symboles \
-**Sortie** : Ouverture du coffre et accès au trésor
+### Chest
 
-**Materiel** :
- - Un coffre imprimé en 3D
- - Un couvercle imprimé en 3D ouvrable grâĉe à un servomoteur
- - Un pavé numérique (Clavier matricé Arduino C5235) pour entrer le code
- - Deux LED, une rouge lorsque le code est faux, une verte lorsqu'il est bon
- - Un servomoteur SG90 pour la gestion de l'ouverture du coffre
- - Un esp32 beetle-C6
+Input: Code provided in two parts by the symbol screens challenge \
+Output: The chest opens and grants access to the treasure
 
-**Photos** :
+Materials:
+ - A 3D-printed chest
+ - A 3D-printed lid actuated by a servomotor
+ - A numeric keypad (matrix keypad Arduino C5235) to enter the code
+ - Two LEDs: red when the code is wrong, green when it is correct
+ - An SG90 servomotor to open the chest
+ - An ESP32 Beetle-C6
+
+Photos:
 
 <img src="data_readme/coffre_ferme.jpg" width="300">
 <img src="data_readme/coffre_ouvert.jpg" width="300">
 
-**Algorigramme** :
+Flowchart:
 
-Voici l'algorigramme de l'épreuve du coffre :
+Here is the flowchart for the chest challenge:
 
-![Coffre](data_readme/algo_coffre.png)
+![Chest](data_readme/algo_coffre.png)
 
-Vous trouverez le README du coffre [ici](Coffre_challenge_10/README.md).
+You can find the chest README [here](Coffre_challenge_10/README.md).
 
-------------------------------------
+
 
 ## Interface
 
-### Serveur Mqqt
-On utilise un ESP32 comme serveur mqqt en passant par le réseau wifi de la salle de robotique.
+### MQTT server
 
-**Spécificités** : 
+We use an ESP32 as the MQTT broker connected through the robotics lab Wi‑Fi.
 
-> Connexion au Wifi de la salle de robotique de CPE Lyon `CPE@IDIoTsLab`\
-> Adresse IP de l'esp32 comme broker : `192.168.1.227`\
-> Port du broker : `1883`\
-> Connexion au serveur sécurisée par un nom d'utilisateur `escape` et un mot de passe `game`\
-> Création d'un topic `escape_game/challenges`
+Specifics:
 
-Commandes gérées par le code `interface.py` dans le topic `escape_game/challenges` :
+> Connect to the CPE Lyon robotics lab Wi‑Fi `CPE@IDIoTsLab`\
+> ESP32 broker IP: `192.168.1.227`\
+> Broker port: `1883`\
+> Connection secured with username `escape` and password `game`\
+> Topic created: `escape_game/challenges`
 
- - start : démarrage du compteur à rebours
- - fail_x_y : retrait de x minutes et y secondes sur le compteur
- - challenge_x : challenge validé et indices si besoin
- - challenge_10 : coffre ouvert -> arrêt compteur
+Commands handled by interface.py on topic `escape_game/challenges`:
 
-Lorsque l'utilisateur gagne une épreuve, il faut envoyer "challenge_x" avec x le numéro de l'épreuve dans le topic:
+ - start : starts the countdown timer
+ - fail_x_y : subtract x minutes and y seconds from the timer
+ - challenge_x : marks challenge x as completed and may provide clues
+ - challenge_10 : chest opened -> stop the timer
 
-    # Jeu de LEDS --> "challenge_1"
-    # Débrancher les câbles colorés --> "challenge_2"
-    # Capteur de poids --> "challenge_3"
+When a user completes a challenge, send "challenge_x" (replace x with the challenge number) on the topic:
+
+    # LED game --> "challenge_1"
+    # Disconnect the colored cables --> "challenge_2"
+    # Weight sensor --> "challenge_3"
     # Pepper --> "challenge_4"
-    # Labyrinthe --> "challenge_5"
-    # Hélice --> "challenge_6"
-    # Fil métallique --> "challenge_7"
-    # Ecrans symboles --> "challenge_8"
-    # Vision par ordinateur --> "challenge_9"
-    # Coffre avec cervo --> "challenge_10"
+    # Maze --> "challenge_5"
+    # Propeller --> "challenge_6"
+    # Wire loop --> "challenge_7"
+    # Symbol screens --> "challenge_8"
+    # Computer vision --> "challenge_9"
+    # Chest with servo --> "challenge_10"
 
-**Débogage** : 
+Debugging:
 
-Pour voir ce qui est reçu par le serveur dans un terminal Linux :
+To see what the server receives in a Linux terminal:
 ```bash
 mosquitto_sub -h 192.168.1.227 -p 1883 -t escape_game/challenges -u "escape" -P "game"
 ```
 
-Pour envoyer un message dans le topic par un terminal Linux :
+To send a message to the topic from a Linux terminal:
 ```bash
 mosquitto_pub -h 192.168.1.227 -p 1883 -t escape_game/challenges -m "message" -u "escape" -P "game"
 ```
 
-### Interfaces joueur et developpeur
+### Player and developer interfaces
 
-[Voir le readme correspondant](interfaces/README.md)
+[See the corresponding readme](interfaces/README.md)
 
-## Univers
+## Universe
 
-### *Thème : "Le Laboratoire du Futur : Réactiver Nova"*
-
----
-
-### *Contexte :*
-L’intelligence artificielle Nova, responsable de la gestion des robots du laboratoire RoboGenesis, est tombée en panne à cause d’un sabotage. Si elle n’est pas réactivée rapidement, tous les robots du laboratoire se mettront en mode défaillance, provoquant des dégâts irréparables.
-
-Votre mission est de progresser dans le laboratoire pour récupérer les modules nécessaires et réactiver Nova. La clé finale pour accéder à son système principal est enfermée dans un coffre sécurisé.
-
----
-
-### *Épreuve 1 : "Jeu de LED"*
-- *Narration :* Bienvenue dans la salle de démarrage. Nova tente de redémarrer une partie de ses systèmes. Les circuits lumineux de test doivent être calibrés.
-Reproduisez les séquences lumineuses pour stabiliser l’énergie du module. Attention : chaque erreur risque de provoquer une surcharge des circuits.
-- *Mécanique :*
-  - Les LEDs s'allument dans un ordre précis les joueurs doivent répéter la séquence en appuyant sur des boutons.
-- *Résultat :* Lorsque la bonne séquence est activée, les indices pour l'épreuve suivante s'affiche sur l'écran des joueurs.
-
----
-
-### *Épreuve 2 : "Câbles colorés"*
-- *Narration :* Les flux d’énergie sont stabilisés, mais les connexions entre les modules sont endommagées. Les câbles ont été rebranchés dans le désordre.
-Identifiez quels câbles connecter et à quel emplacement pour rétablir le courant. Suivez les indices. 
-- *Mécanique :*
-  - Plusieurs câbles de couleurs différentes sont connectés à un panneau. Les joueurs doivent suivre des indices pour brancher les bons câbles au bon endroit.
-- *Résultat :* Le poids à atteindre à l'épreuve suivante s'affiche.
-
----
-
-### *Épreuve 3 : "Capteur de poids"*
-- *Narration :* Le module énergétique suivant est instable et doit être recalibré. Pour cela, Nova nécessite un équilibre parfait des poids sur son capteur.
-Trouvez la combinaison correcte d’objets pour atteindre précisément le poids cible. Attention : chaque erreur prolongera le processus de calibration. 
-- *Mécanique :*
-  - Les joueurs disposent de plusieurs objets de poids différents et doivent atteindre un poids cible affiché sur un écran.
-- *Résultat :* Une fois le poids exact atteint, les indices pour l'épreuve suivante s'affiche sur l'écran des joueurs.
-
----
-
-### *Épreuve 4 : "Labyrinthe"*
-- *Narration :* Une pièce essentielle au redémarrage de Nova est tombée dans un labyrinthe complexe. Vous devez la récupérer au plus vite.
-- *Mécanique :*
-  - Les joueurs résolve le labyrinthe.
-- *Résultat :* Une fois l’objet récupéré, il peut être utilisé dans l’épreuve suivante et la liste de mots leur permet de répondre aux questions de pepper. 
-
----
-
-### *Épreuve 5 : "Pepper"*
-- *Narration :* Nova, sous la forme d’un robot Pepper, teste vos intentions. Pour gagner sa confiance, vous devez répondre à ses énigmes et suivre ses instructions.
-- *Mécanique :*
-  - Pepper pose des questions.
-- *Résultat :* Une fois les bonnes réponses données, Pepper délivre un indice pour la prochaine étape.
+### Theme: "The Laboratory of the Future: Reactivate Nova"
 
 
---- 
 
-### *Épreuve 6 : "Hélice"*
-- *Narration :* Le système de refroidissement du laboratoire est défaillant. Vous devez générer assez d’énergie par le souffle pour réactiver les ventilateurs.
-- *Mécanique :* Les joueurs soufflent dans une hélice reliée à un moteur. Les LEDs indiquent la progression.
-- *Résultat :* Une fois le souffle suffisant, un ventilateur s’active et une lumière verte s’allume, signalant que le laboratoire est stabilisé.
+### Context:
+The artificial intelligence Nova, responsible for managing the robots at the RoboGenesis laboratory, was sabotaged and crashed. If it is not reactivated quickly, all systems [...] 
 
----
+Your mission is to progress through the lab to recover the necessary modules and reactivate Nova. The final key granting access to Nova's main system is locked inside a chest [...]
 
-### *Épreuve 7 : "Fil métallique"*
-- *Narration :* Le système de sécurité de Nova a été compromis. Un fil métallique fragile traverse un parcours semé d’embûches. Vous devez avancer sans le toucher, sous peine de déclencher une alarme. Restez concentrés et faites preuve de précision pour éviter le moindre contact.
-- *Mécanique :* Les joueurs doivent suivre le fil métallique sans le toucher.
-- *Résultat :* Une fois l’épreuve réussie, un écran s'allume.
 
----
 
-### *Épreuve 8 : "Vision"*
-- *Narration :* Vous activez le système de vision de Nova. Elle vous met au défi de tester ses capacités en identifiant une série d’objets ou d’animaux à partir de fragments d’images.
-- *Mécanique :* Les joueurs doivent placer les bons animaux au bons endroits. 
-- *Résultat :* Une fois le système de vision validé un écran s'allume 
- 
----
+### Challenge 1: "LED Game"
+- Narration: Welcome to the starting room. Nova is trying to restart part of its systems. The test light circuits must be calibrated. Reproduce the light sequences to stabilize the module's energy. Be careful: each mistake may cause a circuit overload.
+- Mechanics:
+  - LEDs light up in a specific order; players must repeat the sequence by pressing buttons.
+- Outcome: When the correct sequence is entered, clues for the next challenge appear on the players' display.
 
-### *Épreuve 9 : "Ecran symbole"*
-- *Narration :* Pour accéder au système central de Nova, vous devez synchroniser deux écrans. Une personne doit lire les bons symboles et l’autre les sélectionner correctement.
-- *Mécanique :*
-  - Deux écrans STM32 affichent des symboles différents. Les joueurs doivent communiquer pour appuyer sur les bons symboles dans le bon ordre.
-- *Résultat :* Une fois synchronisés, une porte ou une lumière s’ouvre, permettant d’accéder au coffre.
 
----
 
-### *Épreuve 10 : "Coffre"*
-- *Narration :* Toutes les données nécessaires ont été récupérées. Entrez le code pour ouvrir le coffre et accéder au module central de Nova.
-Attention : Ne vous trompez pas !
-- *Mécanique :*
-  - Le coffre est équipé d’un servo motorisé et s’ouvre uniquement lorsque les joueurs trouvent la bonne combinaison. Les indices pour le code ont été disséminés dans les épreuves précédentes.
-- *Résultat :* Une fois le coffre ouvert, les joueurs recoivent des bonbons.
+### Challenge 2: "Colored Cables"
+- Narration: Power flows are stabilized, but the connections between modules are damaged. The cables have been reconnected randomly. Identify which cables to connect and where to restore power. Follow the clues.
+- Mechanics:
+  - Multiple colored cables are connected to a panel. Players must follow clues to plug the correct cables in the correct places.
+- Outcome: The target weight for the next challenge is displayed.
 
-### *Fin du jeu*
-- *Narration :* Systèmes principaux restaurés. Analyse des données… Succès !
-Félicitations, équipe de réparation. Grâce à votre ingéniosité, votre collaboration et votre courage, RoboGenesis est sauvé. Les robots ont été stabilisés et le laboratoire peut reprendre ses activités.
-En signe de gratitude, voici une petite récompense pour votre bravoure. Mais rappelez-vous, le futur repose toujours entre vos mains. Continuez à inventer, explorer, et protéger.
+
+
+### Challenge 3: "Weight Sensor"
+- Narration: The next energy module is unstable and must be recalibrated. Nova needs a perfect balance of weights on its sensor. Find the correct combination of objects to reach the exact target weight. Errors will prolong calibration.
+- Mechanics:
+  - Players have several objects of different weights and must reach the target weight shown on a screen.
+- Outcome: Once the exact weight is reached, clues for the next challenge appear.
+
+
+
+### Challenge 4: "Maze"
+- Narration: A critical component for restarting Nova fell into a complex maze. You must retrieve it quickly.
+- Mechanics:
+  - Players solve the maze.
+- Outcome: Once the object is retrieved, it can be used in the next challenge and the list of words helps answer Pepper's questions.
+
+
+
+### Challenge 5: "Pepper"
+- Narration: Nova, embodied in the Pepper robot, tests your intentions. To earn its trust, you must solve its riddles and follow its instructions.
+- Mechanics:
+  - Pepper asks questions.
+- Outcome: When the correct answers are given, Pepper provides a clue for the next step.
+
+
+
+### Challenge 6: "Propeller"
+- Narration: The lab cooling system is failing. You must generate enough wind power to reactivate the fans.
+- Mechanics: Players blow on a propeller attached to a motor. LEDs indicate progress.
+- Outcome: Once enough airflow is generated, a fan activates and a green light turns on, signaling that the lab is stabilized.
+
+
+
+### Challenge 7: "Wire Loop"
+- Narration: Nova's security system was compromised. A delicate metal wire forms a hazardous path. You must move along it without touching it, or you will trigger alarms.
+- Mechanics: Players must guide the ring along the wire without touching it.
+- Outcome: Once successful, a screen lights up.
+
+
+
+### Challenge 8: "Vision"
+- Narration: You activate Nova's vision system. It challenges you to test its capabilities by identifying a set of objects or animals from image fragments.
+- Mechanics: Players must place the correct animals in the correct positions.
+- Outcome: Once the vision system is validated, a screen lights up.
+
+
+
+### Challenge 9: "Symbol Screen"
+- Narration: To access Nova's central system, you must synchronize two screens. One player reads symbols while the other selects them correctly.
+- Mechanics:
+  - Two screens display different symbols. Players communicate to press the correct symbols in the right order.
+- Outcome: Once synchronized, a door or light opens, granting access to the chest.
+
+
+
+### Challenge 10: "Chest"
+- Narration: All necessary data have been recovered. Enter the code to open the chest and access Nova's central module. Do not make a mistake!
+- Mechanics:
+  - The chest is fitted with a motorized servo and opens only when the correct combination is entered. Clues for the code are distributed across the challenges.
+- Outcome: Once the chest is opened, players receive candy.
+
+### End of the game
+- Narration: Main systems restored. Data analysis… Success!
+Congratulations, repair team. Thanks to your ingenuity, collaboration, and courage, RoboGenesis is saved. The robots are stabilized and the laboratory can resume operations [...]
+As a token of gratitude, here is a small reward for your bravery. Remember, the future is still in your hands. Keep inventing, exploring, and protecting.
 
 ### Solutions
-Voir comment résoudre chaque épreuve dans le fichier [solutions.txt]()
+See how to solve each challenge in the file [solutions.txt]()
 
-## Possibilités d'amélioration
+## Possible improvements
 
-- Ajouter des épreuves supplémentaires pour augmenter la durée de jeu
-- Intégrer des mécanismes de scoring pour encourager la compétition entre les joueurs
-- Serveur ne dépendant pas du réseau wifi de la salle de robotique afin de pouvoir jouer dans d'autres lieux
-- Ajouter des énigmes plus complexes pour augmenter la difficulté
-- Intégrer des éléments de réalité augmentée pour une expérience plus immersive
+- Add additional challenges to increase playtime
+- Integrate scoring mechanics to encourage competition between teams
+- Make the server independent of the robotics lab Wi‑Fi so the game can be played in other locations
+- Add more complex puzzles to increase difficulty
+- Integrate augmented reality elements for a more immersive experience
 
 ## Conclusion
 
-Pour en conclure, ce projet d'escape game a représenté une opportunité unique de combiner nos compétences en robotique, programmation, et électronique dans un contexte ludique et stimulant. En concevant un jeu complexe où chaque épreuve s'insère dans une progression logique, nous avons appris à travailler en équipe, à gérer des contraintes techniques variées et à intégrer différentes technologies.
+In conclusion, this escape game project was an opportunity to combine our skills in robotics, programming, and electronics in a fun and challenging context.
 
-Chaque épreuve a apporté son lot de défis techniques et créatifs. Nous avons dû résoudre des problèmes allant de la conception mécanique (ex : impression 3D pour les boîtiers) à l'optimisation de la communication entre les éléments du jeu, tout en assurant une expérience utilisateur fluide et intuitive. Ce processus nous a permis de consolider nos compétences techniques tout en développant notre esprit d'analyse et de collaboration.
-
-Enfin, ce projet nous a offert une vision concrète de la façon dont les technologies de pointe peuvent s'intégrer dans des systèmes interactifs pour offrir une expérience immersive. La mise en place de l'univers narratif et des mécaniques de jeu a ajouté une dimension créative qui a enrichi notre compréhension du travail multidisciplinaire.
+Each challenge brought technical and creative difficulties. We had to solve issues ranging from mechanical design (e.g., 3D-printed enclosures) to optimization and integration [...]
+Finally, this project gave us a concrete vision of how cutting-edge technologies can be integrated into interactive systems to provide an immersive experience. The implementation [...]
